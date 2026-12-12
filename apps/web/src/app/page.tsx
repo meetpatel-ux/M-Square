@@ -13,14 +13,19 @@ import { ProductQuickView } from "@/components/catalog/product-quick-view";
 import { HeroPosterSlider } from "@/components/home/hero-poster-slider";
 
 export default function HomePage() {
-  const { products, priceSchedules, deliverySlabs, freeAbovePaise } =
-    useMSquare();
+  const {
+    products,
+    priceSchedules,
+    deliverySlabs,
+    freeAbovePaise,
+    searchQuery,
+    setSearchQuery,
+  } = useMSquare();
 
   const [selectedCategory, setSelectedCategory] = useState<
     CategorySlug | "all"
   >("all");
   const [offerFilter, setOfferFilter] = useState<"all" | "premium">("all");
-  const [searchQuery, setSearchQuery] = useState("");
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(
     null
   );
@@ -33,8 +38,10 @@ export default function HomePage() {
         : menOnly.filter((p) => p.category === selectedCategory);
 
     const bySearch = searchQuery.trim()
-      ? byCat.filter((p) =>
-          p.title.toLowerCase().includes(searchQuery.toLowerCase())
+      ? byCat.filter(
+          (p) =>
+            p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.subtitle.toLowerCase().includes(searchQuery.toLowerCase())
         )
       : byCat;
 
@@ -48,26 +55,26 @@ export default function HomePage() {
   }, [offerFilter, priceSchedules, products, searchQuery, selectedCategory]);
 
   return (
-    <div className="space-y-12 pb-10">
+    <div className="space-y-6 sm:space-y-12 pb-8">
       {/* Dynamic Offer Poster Slider */}
       <HeroPosterSlider />
 
-      {/* Minimal Square Category Strip */}
-      <section className="px-3 sm:px-6">
-        <div className="max-w-7xl mx-auto space-y-4">
+      {/* Flipkart/Amazon Mobile Horizontal Category Rail + Desktop Grid */}
+      <section className="px-2.5 sm:px-6">
+        <div className="max-w-7xl mx-auto space-y-3 sm:space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+            <h2 className="text-lg sm:text-2xl font-semibold text-ink tracking-tight">
               Shop Men
             </h2>
             <Link
               href="/shop/men"
-              className="text-sm font-medium text-crimson hover:underline"
+              className="text-xs sm:text-sm font-medium text-crimson hover:underline"
             >
-              See all
+              See all →
             </Link>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 no-scrollbar sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:pb-0">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat.slug;
               return (
@@ -78,9 +85,9 @@ export default function HomePage() {
                     setSelectedCategory(active ? "all" : cat.slug);
                     document
                       .getElementById("catalog")
-                      ?.scrollIntoView({ behavior: "auto" });
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className={`glass-card p-1.5 text-center group cursor-pointer ${
+                  className={`shrink-0 w-[88px] snap-start sm:w-auto glass-card p-1 sm:p-1.5 text-center group cursor-pointer ${
                     active ? "border-crimson ring-1 ring-crimson" : ""
                   }`}
                 >
@@ -89,11 +96,11 @@ export default function HomePage() {
                       src={cat.image}
                       alt={cat.shortLabel}
                       fill
-                      sizes="(max-width: 640px) 33vw, 16vw"
-                      className="object-cover msq-photo-soft"
+                      sizes="(max-width: 640px) 88px, 16vw"
+                      className="object-cover msq-photo-soft group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="py-2 text-sm font-medium text-ink">
+                  <div className="py-1.5 sm:py-2 text-[11px] sm:text-sm font-medium text-ink truncate px-0.5">
                     {cat.shortLabel}
                   </div>
                 </button>
@@ -103,15 +110,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Simple Filter Bar + Clean Product Grid */}
-      <section id="catalog" className="px-3 sm:px-6 scroll-mt-24">
-        <div className="max-w-7xl mx-auto space-y-5">
-          <div className="glass-surface p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+      {/* Swipeable Mobile Filter Chips + 2-Column Mobile Product Grid */}
+      <section id="catalog" className="px-2.5 sm:px-6 scroll-mt-32">
+        <div className="max-w-7xl mx-auto space-y-3 sm:space-y-5">
+          <div className="glass-surface p-2 sm:p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   selectedCategory === "all"
                     ? "bg-accent text-accent-ink font-semibold"
                     : "bg-field text-ink-soft hover:text-ink"
@@ -124,7 +131,7 @@ export default function HomePage() {
                   key={cat.slug}
                   type="button"
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                  className={`shrink-0 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                     selectedCategory === cat.slug
                       ? "bg-accent text-accent-ink font-semibold"
                       : "bg-field text-ink-soft hover:text-ink"
@@ -133,9 +140,22 @@ export default function HomePage() {
                   {cat.shortLabel}
                 </button>
               ))}
+              <button
+                type="button"
+                onClick={() =>
+                  setOfferFilter((f) => (f === "all" ? "premium" : "all"))
+                }
+                className={`lg:hidden shrink-0 px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                  offerFilter === "premium"
+                    ? "bg-crimson text-crimson-ink"
+                    : "bg-field text-ink-soft hover:text-ink"
+                }`}
+              >
+                Offers
+              </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2">
               <div className="relative flex-1 sm:flex-initial">
                 <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -179,7 +199,7 @@ export default function HomePage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -192,27 +212,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Simple Black / White / Red Service Cards */}
-      <section className="px-3 sm:px-6">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="glass-dark p-6 space-y-2.5">
-            <div className="w-10 h-10 rounded-md bg-white text-[#111215] flex items-center justify-center">
+      {/* Horizontal Swipeable Service Cards on Mobile + 3-Col Grid on Desktop */}
+      <section className="px-2.5 sm:px-6">
+        <div className="max-w-7xl mx-auto flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 no-scrollbar md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:pb-0">
+          <div className="shrink-0 w-[260px] snap-start md:w-auto glass-dark p-5 sm:p-6 space-y-2">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-white text-[#111215] flex items-center justify-center">
               <Store className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-semibold">Chikhli Pickup · ₹0</h3>
-            <p className="text-sm text-dark-card-muted">
+            <h3 className="text-base sm:text-lg font-semibold">
+              Chikhli Pickup · ₹0
+            </h3>
+            <p className="text-xs sm:text-sm text-dark-card-muted">
               Ready in 2–4 hrs at Chikhli Warehouse. Walk-ins welcome.
             </p>
           </div>
 
-          <div className="glass-surface p-6 space-y-2.5">
-            <div className="w-10 h-10 rounded-md bg-accent text-accent-ink flex items-center justify-center">
+          <div className="shrink-0 w-[260px] snap-start md:w-auto glass-surface p-5 sm:p-6 space-y-2">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-accent text-accent-ink flex items-center justify-center">
               <Truck className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-semibold text-ink">
+            <h3 className="text-base sm:text-lg font-semibold text-ink">
               Navsari &amp; Valsad · 24–48h
             </h3>
-            <p className="text-sm text-ink-muted">
+            <p className="text-xs sm:text-sm text-ink-muted">
               {deliverySlabs
                 .map((s) =>
                   s.maxKm
@@ -226,15 +248,15 @@ export default function HomePage() {
 
           <Link
             href="/orders"
-            className="glass-surface p-6 space-y-2.5 hover:border-crimson transition-colors"
+            className="shrink-0 w-[260px] snap-start md:w-auto glass-surface p-5 sm:p-6 space-y-2 hover:border-crimson transition-colors"
           >
-            <div className="w-10 h-10 rounded-md bg-crimson text-crimson-ink flex items-center justify-center">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-md bg-crimson text-crimson-ink flex items-center justify-center">
               <RefreshCw className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-semibold text-ink">
+            <h3 className="text-base sm:text-lg font-semibold text-ink">
               3–7 Day Exchange
             </h3>
-            <p className="text-sm text-ink-muted">
+            <p className="text-xs sm:text-sm text-ink-muted">
               Easy size swap or defect replacement via Chikhli or rider.
             </p>
           </Link>

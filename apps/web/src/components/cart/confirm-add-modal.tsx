@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   Check,
@@ -47,33 +48,42 @@ export function ConfirmAddModal() {
     closeConfirmAdd();
   };
 
-  if (!confirmAddModal || !product || !activeVariant) return null;
-
-  const pricing = resolveVariantPrice(
-    activeVariant,
-    product.id,
-    priceSchedules
-  );
-  const avail = Math.max(
-    0,
-    activeVariant.stockOnHand - activeVariant.stockReserved
-  );
-  const totalForQty = pricing.effectiveUnitPricePaise * quantity;
+  const avail =
+    activeVariant !== null
+      ? Math.max(0, activeVariant.stockOnHand - activeVariant.stockReserved)
+      : 0;
+  const pricing =
+    product && activeVariant
+      ? resolveVariantPrice(activeVariant, product.id, priceSchedules)
+      : null;
+  const totalForQty = pricing ? pricing.effectiveUnitPricePaise * quantity : 0;
 
   const handleConfirmAdd = () => {
-    if (avail <= 0) return;
+    if (!product || !activeVariant || avail <= 0) return;
     addToCart(product.id, activeVariant.id, quantity, false);
     setConfirmed(true);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
-      <div
-        onClick={handleClose}
-        className="fixed inset-0 bg-backdrop"
-      />
+    <AnimatePresence>
+      {confirmAddModal && product && activeVariant && pricing && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={handleClose}
+            className="fixed inset-0 bg-backdrop backdrop-blur-sm"
+          />
 
-      <div className="relative z-10 w-full h-full sm:h-auto sm:max-w-xl glass-drawer border border-line-strong p-6 sm:p-7 flex flex-col justify-between gap-6 overflow-y-auto text-ink">
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 360, damping: 34 }}
+            className="relative z-10 w-full max-h-[90dvh] sm:h-auto sm:max-w-xl glass-drawer rounded-t-lg sm:rounded-lg border border-line-strong p-5 sm:p-7 flex flex-col justify-between gap-5 overflow-y-auto text-ink"
+          >
         {!confirmed ? (
           <>
             <div className="space-y-5">
@@ -231,7 +241,9 @@ export function ConfirmAddModal() {
             </div>
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   );
 }

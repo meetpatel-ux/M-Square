@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
   ArrowRight,
@@ -38,8 +39,6 @@ export function CartDrawer() {
 
   const [couponInput, setCouponInput] = useState(appliedCouponCode ?? "");
 
-  if (!cartOpen) return null;
-
   const progressPct = Math.min(
     100,
     Math.round(
@@ -55,13 +54,25 @@ export function CartDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center sm:p-4">
-      <div
-        onClick={() => setCartOpen(false)}
-        className="fixed inset-0 bg-backdrop"
-      />
+    <AnimatePresence>
+      {cartOpen && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setCartOpen(false)}
+            className="fixed inset-0 bg-backdrop backdrop-blur-sm"
+          />
 
-      <aside className="relative z-10 w-full h-full sm:h-auto sm:max-h-[92vh] sm:max-w-3xl glass-drawer border border-line-strong flex flex-col text-ink overflow-hidden">
+          <motion.aside
+            initial={{ opacity: 0, y: 28, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 360, damping: 34 }}
+            className="relative z-10 w-full h-[92dvh] sm:h-auto sm:max-h-[92vh] sm:max-w-3xl glass-drawer rounded-t-lg sm:rounded-lg border border-line-strong flex flex-col text-ink overflow-hidden"
+          >
         {/* Header */}
         <div className="px-6 py-4 border-b border-line flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -361,7 +372,29 @@ export function CartDrawer() {
             )}
           </div>
         </div>
-      </aside>
+
+        {/* Sticky Flipkart-style mobile checkout bar */}
+        {quote.lines.length > 0 && (
+          <div className="md:hidden shrink-0 px-4 py-3 glass-nav border-t border-line flex items-center justify-between gap-3">
+            <div>
+              <div className="text-[11px] text-ink-muted">Total Payable</div>
+              <div className="font-mono text-base font-bold text-ink">
+                {formatINR(quote.grandTotalPaise)}
+              </div>
+            </div>
+            <Link
+              href="/checkout"
+              onClick={() => setCartOpen(false)}
+              className="btn-crimson px-5 py-2.5 text-sm font-semibold flex items-center gap-2 shrink-0"
+            >
+              <span>Checkout</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
+      </motion.aside>
     </div>
+      )}
+    </AnimatePresence>
   );
 }

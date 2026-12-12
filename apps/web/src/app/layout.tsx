@@ -106,6 +106,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-canvas text-ink selection:bg-crimson selection:text-crimson-ink">
+        <div className="msq-ambient-backdrop" aria-hidden="true" />
         <MSquareProvider
           initialSnapshot={publicSnapshot}
           initialOps={initialOps}

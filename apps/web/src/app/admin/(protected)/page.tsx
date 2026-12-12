@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import {
   ArrowUpRight,
   BadgePercent,
@@ -121,7 +122,7 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <nav className="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
+          <nav className="flex lg:flex-col gap-1 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -130,14 +131,21 @@ export default function AdminDashboardPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`px-4 py-2.5 rounded-md text-sm font-medium flex items-center gap-2.5 whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`relative px-4 py-2.5 rounded-md text-sm font-medium flex items-center gap-2.5 whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? "bg-white text-[#111215] font-semibold"
+                      ? "text-[#111215] font-semibold"
                       : "text-zinc-300 hover:text-white hover:bg-white/10"
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{item.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="msq-admin-tab"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 bg-white rounded-md"
+                    />
+                  )}
+                  <Icon className="w-4 h-4 shrink-0 relative z-10" />
+                  <span className="relative z-10">{item.label}</span>
                 </button>
               );
             })}

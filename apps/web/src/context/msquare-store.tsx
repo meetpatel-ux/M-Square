@@ -105,6 +105,8 @@ interface MSquareContextValue {
   setSelectedLocationId: (id: string) => void;
   appliedCouponCode: string | null;
   applyCoupon: (code: string | null) => void;
+  searchQuery: string;
+  setSearchQuery: (q: string) => void;
   quote: CartSummaryQuote;
 
   // Cart Actions (session-only in memory, zero localStorage)
@@ -244,6 +246,7 @@ export function MSquareProvider({
   const [appliedCouponCode, setAppliedCouponCode] = useState<string | null>(
     null
   );
+  const [searchQuery, setSearchQuery] = useState("");
   const [theme, setTheme] = useState<"charcoal" | "pearl">("pearl");
   const [cartOpen, setCartOpen] = useState(false);
   const [confirmAddModal, setConfirmAddModal] = useState<{
@@ -1171,6 +1174,8 @@ export function MSquareProvider({
         setSelectedLocationId,
         appliedCouponCode,
         applyCoupon,
+        searchQuery,
+        setSearchQuery,
         quote,
         addToCart,
         updateCartQty,

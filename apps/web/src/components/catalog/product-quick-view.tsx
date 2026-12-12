@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Store, Truck, X } from "lucide-react";
 import { Product } from "@/lib/types";
 import { useMSquare } from "@/context/msquare-store";
@@ -17,24 +18,40 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
-  if (!product) return null;
-
-  const gallery = (
-    product.gallery?.length ? product.gallery : [product.image]
-  ).slice(0, 4);
-  const currentImage = gallery[activeImageIdx] ?? gallery[0] ?? product.image;
-  const variant = product.variants[selectedIdx] ?? product.variants[0];
-  const pricing = resolveVariantPrice(variant, product.id, priceSchedules);
-  const avail = Math.max(0, variant.stockOnHand - variant.stockReserved);
+  const gallery = product
+    ? (product.gallery?.length ? product.gallery : [product.image]).slice(0, 4)
+    : [];
+  const currentImage =
+    gallery[activeImageIdx] ?? gallery[0] ?? product?.image ?? "";
+  const variant = product ? (product.variants[selectedIdx] ?? product.variants[0]) : null;
+  const pricing =
+    product && variant
+      ? resolveVariantPrice(variant, product.id, priceSchedules)
+      : null;
+  const avail = variant
+    ? Math.max(0, variant.stockOnHand - variant.stockReserved)
+    : 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        onClick={onClose}
-        className="fixed inset-0 bg-backdrop"
-      />
+    <AnimatePresence>
+      {product && variant && pricing && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-backdrop backdrop-blur-sm"
+          />
 
-      <div className="relative z-10 w-full max-w-2xl glass-drawer border border-line-strong overflow-hidden grid grid-cols-1 md:grid-cols-2 max-h-[88vh]">
+          <motion.div
+            initial={{ opacity: 0, y: 26, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 22, scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 360, damping: 34 }}
+            className="relative z-10 w-full max-w-2xl glass-drawer rounded-t-lg sm:rounded-lg border border-line-strong overflow-hidden grid grid-cols-1 md:grid-cols-2 max-h-[90dvh] overflow-y-auto md:overflow-hidden"
+          >
         <div className="relative bg-field aspect-[4/5] md:aspect-auto flex flex-col rounded-md">
           <div className="relative flex-1 min-h-[260px] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -174,7 +191,9 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   );
 }

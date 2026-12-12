@@ -3,6 +3,7 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Package, RefreshCw, Store, Truck, X } from "lucide-react";
 import { useMSquare } from "@/context/msquare-store";
 import { formatINR } from "@/lib/pricing-engine";
@@ -16,7 +17,12 @@ function PlacedOrderBanner({ orders }: { orders: Order[] }) {
   const placedOrder = orders.find((o) => o.orderNumber === placedNumber);
 
   return (
-    <div className="glass-dark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-crimson">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="glass-dark rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-crimson"
+    >
       <div className="flex items-start gap-3.5">
         <div className="w-11 h-11 bg-crimson text-crimson-ink flex items-center justify-center shrink-0 rounded-md">
           <CheckCircle2 className="w-6 h-6" />
@@ -54,7 +60,7 @@ function PlacedOrderBanner({ orders }: { orders: Order[] }) {
       >
         Continue Shopping
       </Link>
-    </div>
+    </motion.div>
   );
 }
 
@@ -265,16 +271,25 @@ export default function OrdersPage() {
         </div>
       )}
 
-      {exchangeModalOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            onClick={() => setExchangeModalOrder(null)}
-            className="fixed inset-0 bg-backdrop"
-          />
-          <form
-            onSubmit={handleExchangeSubmit}
-            className="relative z-10 w-full max-w-md glass-drawer border border-line-strong p-6 space-y-4 text-ink"
-          >
+      <AnimatePresence>
+        {exchangeModalOrder && (
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setExchangeModalOrder(null)}
+              className="fixed inset-0 bg-backdrop backdrop-blur-sm"
+            />
+            <motion.form
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 360, damping: 34 }}
+              onSubmit={handleExchangeSubmit}
+              className="relative z-10 w-full max-w-md glass-drawer rounded-t-lg sm:rounded-lg border border-line-strong p-6 space-y-4 text-ink"
+            >
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold">
                 Exchange ({exchangeModalOrder.orderNumber})
@@ -360,9 +375,10 @@ export default function OrdersPage() {
             >
               Submit Exchange
             </button>
-          </form>
+          </motion.form>
         </div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
 }
