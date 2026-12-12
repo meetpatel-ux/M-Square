@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+apps/*/node_modules/
+
+# Next.js build outputs
+.next/
+apps/*/.next/
+out/
+apps/*/out/
+*.tsbuildinfo
+
+# Generated Prisma client
+apps/web/src/generated/prisma/
+
+# Environment & Vercel local state
+.env
+.env.*
+!.env.example
+apps/*/.env
+apps/*/.env.*
+!apps/*/.env.example
+.vercel/
+apps/*/.vercel/
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+.vercel

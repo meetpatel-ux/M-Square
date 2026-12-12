@@ -1,0 +1,390 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum DiscountType {
+  NONE
+  PERCENT
+  FLAT
+}
+
+enum OrderChannel {
+  ONLINE
+  WALKIN_POS
+}
+
+enum OrderFulfillmentMode {
+  WAREHOUSE_PICKUP
+  LOCAL_DELIVERY
+  COUNTER_POS
+}
+
+enum OrderStatus {
+  CONFIRMED
+  PACKING
+  READY_FOR_PICKUP
+  PICKED_UP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  RAZORPAY_UPI
+  COD
+  COUNTER_CASH
+  COUNTER_UPI
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  COD_PENDING
+  COUNTER_PAID
+  FAILED
+  REFUNDED
+}
+
+model Audience {
+  slug      String   @id
+  name      String
+  tagline   String
+  isActive  Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  slug        String    @id
+  name        String
+  shortLabel  String
+  description String
+  image       String
+  sizeType    String
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  slug             String           @unique
+  title            String
+  subtitle         String
+  categorySlug     String
+  category         Category         @relation(fields: [categorySlug], references: [slug], onDelete: Restrict)
+  audiences        Json
+  fabric           String
+  gsmOrWeight      String
+  fitType          String
+  description      String
+  careInstructions String
+  image            String
+  gallery          Json
+  badge            String?
+  featured         Boolean          @default(false)
+  sizeChart        Json
+  variants         ProductVariant[]
+  priceSchedules   PriceSchedule[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([categorySlug])
+  @@index([createdAt])
+}
+
+model ProductVariant {
+  id                    String              @id @default(cuid())
+  productId             String
+  product               Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku                   String              @unique
+  barcode               String
+  colorName             String
+  colorHex              String
+  sizeLabel             String
+  mrpPaise              Int
+  baseSellingPricePaise Int
+  discountType          DiscountType        @default(NONE)
+  discountValue         Int                 @default(0)
+  isPremiumDiscount     Boolean             @default(false)
+  stockOnHand           Int                 @default(0)
+  stockReserved         Int                 @default(0)
+  orderItems            OrderItem[]
+  movements             InventoryMovement[]
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+
+  @@index([productId])
+}
+
+model PriceSchedule {
+  id                String       @id @default(cuid())
+  name              String
+  productId         String
+  product           Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  discountType      DiscountType @default(NONE)
+  discountValue     Int          @default(0)
+  isPremiumDiscount Boolean      @default(false)
+  isActive          Boolean      @default(true)
+  windowLabel       String
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  @@index([productId])
+}
+
+model Coupon {
+  code                     String       @id
+  label                    String
+  discountType             DiscountType
+  discountValue            Int
+  minEligibleSubtotalPaise Int          @default(0)
+  maxDiscountPaise         Int
+  isActive                 Boolean      @default(true)
+  createdAt                DateTime     @default(now())
+  updatedAt                DateTime     @updatedAt
+}
+
+model DeliverySlab {
+  id              String   @id
+  label           String
+  minKm           Float
+  maxKm           Float?
+  baseFeePaise    Int
+  perKmExtraPaise Int      @default(0)
+  maxFeePaise     Int
+  etaText         String
+  sortOrder       Int      @default(0)
+  updatedAt       DateTime @updatedAt
+}
+
+model DistrictLocation {
+  id         String @id
+  name       String
+  district   String
+  pincode    String
+  distanceKm Float
+  etaText    String
+  sortOrder  Int    @default(0)
+}
+
+model StoreConfig {
+  id                     String   @id @default("default")
+  freeDeliveryAbovePaise Int      @default(150000)
+  sliderAutoPlay         Boolean  @default(true)
+  sliderIntervalSeconds  Int      @default(6)
+  sliderTransitionStyle  String   @default("silk-slide")
+  updatedAt              DateTime @updatedAt
+}
+
+model HeroPoster {
+  id                String   @id @default(cuid())
+  isActive          Boolean  @default(true)
+  sortOrder         Int      @default(0)
+  badge             String
+  headlineLine1     String
+  headlineLine2     String
+  description       String
+  offerPillText     String
+  primaryCtaLabel   String
+  primaryCtaHref    String
+  secondaryCtaLabel String
+  secondaryCtaHref  String
+  imageUrl          String
+  posterTheme       String
+  overlayOpacity    Int      @default(60)
+  textAlignment     String   @default("left")
+  showServiceCards  Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Order {
+  id                      String               @id @default(cuid())
+  orderNumber             String               @unique
+  channel                 OrderChannel         @default(ONLINE)
+  fulfillmentMode         OrderFulfillmentMode
+  status                  OrderStatus          @default(CONFIRMED)
+  paymentMethod           PaymentMethod
+  paymentStatus           PaymentStatus        @default(PENDING)
+  customerName            String
+  customerPhone           String
+  customerEmail           String?
+  locationName            String
+  addressLine             String
+  distanceKm              Float                @default(0)
+  promisedEta             String
+  pickupOtp               String?
+  deliveryOtp             String?
+  riderName               String?
+  couponCode              String?
+  razorpayOrderId         String?              @unique
+  razorpayPaymentId       String?              @unique
+  razorpaySignature       String?
+  mrpTotalPaise           Int
+  itemDiscountTotalPaise  Int
+  couponDiscountTotalPaise Int
+  deliveryFeePaise        Int
+  grandTotalPaise         Int
+  items                    OrderItem[]
+  exchanges                ExchangeRequest[]
+  createdAt                DateTime             @default(now())
+  updatedAt               DateTime             @updatedAt
+
+  @@index([customerPhone])
+  @@index([customerEmail])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id                              String          @id @default(cuid())
+  orderId                         String
+  order                           Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId                       String?
+  variant                         ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  productId                       String
+  productTitle                    String
+  sku                             String
+  colorName                       String
+  sizeLabel                       String
+  image                           String
+  quantity                        Int
+  mrpPaise                        Int
+  unitPriceAfterItemDiscountPaise Int
+  isPremiumDiscount               Boolean         @default(false)
+  couponDiscountPaise             Int             @default(0)
+  lineFinalTotalPaise             Int
+
+  @@index([orderId])
+}
+
+model ExchangeRequest {
+  id            String   @id @default(cuid())
+  orderId       String?
+  order         Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  orderNumber   String
+  sku           String
+  productTitle  String
+  currentSize   String
+  requestedSize String
+  reason        String
+  handoverMode  String
+  notes         String
+  status        String   @default("REQUESTED")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([orderNumber])
+}
+
+model InventoryMovement {
+  id           String          @id @default(cuid())
+  variantId    String?
+  variant      ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  sku          String
+  productTitle String
+  delta        Int
+  reason       String
+  note         String
+  createdAt    DateTime        @default(now())
+
+  @@index([sku])
+  @@index([createdAt])
+}
+
+model CustomerAccount {
+  id                String   @id @default(cuid())
+  userId            String?  @unique
+  email             String?  @unique
+  phone             String?  @unique
+  name              String
+  defaultLocationId String?
+  defaultAddress    String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model StaffAccount {
+  id           String   @id @default(cuid())
+  identifier   String   @unique
+  phone        String   @unique
+  name         String
+  role         String   @default("ADMIN")
+  passwordHash String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model RateLimitEntry {
+  key       String   @id
+  count     Int      @default(1)
+  resetAt   DateTime
+  updatedAt DateTime @updatedAt
+}
