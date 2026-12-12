@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useMSquare } from "@/context/msquare-store";
 import { formatINR } from "@/lib/pricing-engine";
-import { NAVSARI_VALSAD_LOCATIONS } from "@/lib/seed-data";
+import { NAVSARI_VALSAD_LOCATIONS } from "@/lib/catalog-constants";
 import { Order } from "@/lib/types";
 
 interface RazorpayCheckoutResponse {
@@ -297,13 +297,13 @@ export default function CheckoutPage() {
         <div className="flex items-center justify-center gap-2.5 pt-2">
           <Link
             href="/shop/men"
-            className="btn-monochrome px-6 py-2.5 rounded-full text-sm font-semibold"
+            className="btn-monochrome px-6 py-2.5 text-sm font-semibold"
           >
             Shop Men
           </Link>
           <Link
             href="/orders"
-            className="btn-glass px-5 py-2.5 rounded-full text-sm font-medium"
+            className="btn-glass px-5 py-2.5 text-sm font-medium"
           >
             My Orders
           </Link>
@@ -314,13 +314,13 @@ export default function CheckoutPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 py-6 space-y-6 w-full">
-      {/* Step Progress Pill */}
-      <div className="glass-surface rounded-[24px] p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
+      {/* Step Progress */}
+      <div className="glass-surface p-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm">
           <button
             type="button"
             onClick={() => setStep("details")}
-            className={`px-3.5 py-1.5 rounded-full font-semibold cursor-pointer transition-colors ${
+            className={`px-3.5 py-1.5 font-semibold cursor-pointer transition-colors ${
               step === "details"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
@@ -337,7 +337,7 @@ export default function CheckoutPage() {
               (fulfillmentMode === "LOCAL_DELIVERY" && !addressLine.trim())
             }
             onClick={() => setStep("payment")}
-            className={`px-3.5 py-1.5 rounded-full font-semibold cursor-pointer transition-colors disabled:opacity-40 ${
+            className={`px-3.5 py-1.5 font-semibold cursor-pointer transition-colors disabled:opacity-40 ${
               step === "payment"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
@@ -370,12 +370,12 @@ export default function CheckoutPage() {
           {step === "details" ? (
             <>
               {/* Fulfillment Switch */}
-              <div className="glass-surface rounded-[28px] p-5 space-y-3">
-                <div className="grid grid-cols-2 gap-2 p-1 rounded-full bg-field border border-line">
+              <div className="glass-surface p-5 space-y-3">
+                <div className="grid grid-cols-2 gap-1 p-1 bg-field border border-line">
                   <button
                     type="button"
                     onClick={() => setFulfillmentMode("LOCAL_DELIVERY")}
-                    className={`py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`py-3 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer ${
                       fulfillmentMode === "LOCAL_DELIVERY"
                         ? "bg-accent text-accent-ink"
                         : "text-ink-soft"
@@ -387,7 +387,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setFulfillmentMode("WAREHOUSE_PICKUP")}
-                    className={`py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`py-3 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer ${
                       fulfillmentMode === "WAREHOUSE_PICKUP"
                         ? "bg-accent text-accent-ink"
                         : "text-ink-soft"
@@ -400,7 +400,7 @@ export default function CheckoutPage() {
               </div>
 
               {/* Details */}
-              <div className="glass-surface rounded-[28px] p-5 space-y-3">
+              <div className="glass-surface p-5 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     required
@@ -408,7 +408,7 @@ export default function CheckoutPage() {
                     placeholder="Full Name (e.g. Rohan Desai)"
                     value={customerName}
                     onChange={(e) => setNameInput(e.target.value)}
-                    className="w-full rounded-2xl bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink"
+                    className="w-full bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink"
                   />
                   <input
                     required
@@ -416,7 +416,7 @@ export default function CheckoutPage() {
                     placeholder="10-Digit Mobile Number"
                     value={customerPhone}
                     onChange={(e) => setPhoneInput(e.target.value)}
-                    className="w-full rounded-2xl bg-field border border-line px-4 py-3 text-base font-mono text-ink focus:outline-none focus:border-ink"
+                    className="w-full bg-field border border-line px-4 py-3 text-base font-mono text-ink focus:outline-none focus:border-ink"
                   />
                 </div>
 
@@ -425,7 +425,7 @@ export default function CheckoutPage() {
                     <select
                       value={selectedLocation.id}
                       onChange={(e) => setSelectedLocationId(e.target.value)}
-                      className="w-full rounded-2xl bg-field-solid border border-line px-4 py-3 text-base text-ink focus:outline-none"
+                      className="w-full bg-field-solid border border-line px-4 py-3 text-base text-ink focus:outline-none"
                     >
                       {NAVSARI_VALSAD_LOCATIONS.map((loc) => (
                         <option key={loc.id} value={loc.id}>
@@ -439,11 +439,11 @@ export default function CheckoutPage() {
                       placeholder="House / Society / Landmark"
                       value={addressLine}
                       onChange={(e) => setAddressInput(e.target.value)}
-                      className="w-full rounded-2xl bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink"
+                      className="w-full bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink"
                     />
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-field p-4 text-sm text-ink-soft">
+                  <div className="bg-field border border-line p-4 text-sm text-ink-soft">
                     Chikhli Warehouse Counter · Open 10 AM – 8 PM · Try &amp; collect free with 6-digit OTP.
                   </div>
                 )}
@@ -451,8 +451,8 @@ export default function CheckoutPage() {
             </>
           ) : (
             <div className="space-y-4">
-              {/* Review Summary Chip */}
-              <div className="glass-surface rounded-[28px] p-5 flex items-center justify-between gap-4">
+              {/* Review Summary */}
+              <div className="glass-surface p-5 flex items-center justify-between gap-4">
                 <div className="space-y-0.5 text-sm">
                   <div className="font-semibold text-ink">
                     {customerName} · {customerPhone}
@@ -466,14 +466,14 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => setStep("details")}
-                  className="btn-glass px-4 py-2 rounded-full text-xs font-semibold cursor-pointer shrink-0"
+                  className="btn-glass px-4 py-2 text-xs font-semibold cursor-pointer shrink-0"
                 >
                   Edit Details
                 </button>
               </div>
 
               {/* Payment Selection */}
-              <div className="glass-surface rounded-[28px] p-5 space-y-3">
+              <div className="glass-surface p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <h2 className="text-base font-semibold text-ink">
                     Choose Payment Method
@@ -488,9 +488,9 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedPaymentMethod("RAZORPAY_UPI")}
-                    className={`p-5 rounded-2xl border text-left cursor-pointer transition-all ${
+                    className={`p-5 border text-left cursor-pointer transition-colors ${
                       paymentMethod === "RAZORPAY_UPI"
-                        ? "bg-dark-card text-dark-card-ink border-transparent shadow-lg"
+                        ? "bg-dark-card text-dark-card-ink border-transparent"
                         : "bg-field text-ink-soft border-line"
                     }`}
                   >
@@ -505,9 +505,9 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedPaymentMethod("COD")}
-                    className={`p-5 rounded-2xl border text-left cursor-pointer transition-all ${
+                    className={`p-5 border text-left cursor-pointer transition-colors ${
                       paymentMethod === "COD"
-                        ? "bg-dark-card text-dark-card-ink border-transparent shadow-lg"
+                        ? "bg-dark-card text-dark-card-ink border-transparent"
                         : "bg-field text-ink-soft border-line"
                     }`}
                   >
@@ -528,7 +528,7 @@ export default function CheckoutPage() {
         </div>
 
         {/* Summary */}
-        <div className="lg:col-span-5 glass-surface rounded-[28px] p-5 space-y-4 lg:sticky lg:top-24">
+        <div className="lg:col-span-5 glass-surface p-5 space-y-4 lg:sticky lg:top-24">
           <div className="space-y-2.5 max-h-60 overflow-y-auto">
             {quote.lines.map((line) => (
               <div
@@ -539,7 +539,7 @@ export default function CheckoutPage() {
                 <img
                   src={line.product.gallery?.[0] ?? line.product.image}
                   alt={line.product.title}
-                  className="w-13 h-15 rounded-xl object-cover border border-line"
+                  className="w-13 h-15 object-cover border border-line"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="font-semibold text-ink truncate">
@@ -588,7 +588,7 @@ export default function CheckoutPage() {
           </div>
 
           {checkoutError && (
-            <div className="rounded-2xl bg-crimson/15 border border-crimson/40 px-4 py-3 text-xs font-medium text-crimson">
+            <div className="bg-crimson/15 border border-crimson/40 px-4 py-3 text-xs font-medium text-crimson">
               {checkoutError}
             </div>
           )}
@@ -596,7 +596,7 @@ export default function CheckoutPage() {
           {step === "details" ? (
             <button
               type="submit"
-              className="btn-crimson w-full py-4 rounded-full text-sm font-semibold cursor-pointer flex items-center justify-center gap-2"
+              className="btn-crimson w-full py-4 text-sm font-semibold cursor-pointer flex items-center justify-center gap-2"
             >
               <span>Continue to Payment</span>
               <ArrowRight className="w-4 h-4" />
@@ -605,7 +605,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-crimson w-full py-4 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-50"
+              className="btn-crimson w-full py-4 text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {submitting
                 ? "Confirming Inventory..."

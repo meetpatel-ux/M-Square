@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -32,18 +31,18 @@ function getThemeStyles(theme: PosterTheme, overlayOpacity: number) {
         )}) 100%)`,
         bottomScrim:
           "linear-gradient(to top, rgba(244, 244, 247, 0.88) 0%, rgba(244, 244, 247, 0.25) 55%, transparent 100%)",
-        badgeClass: "bg-[#121316]/10 border-[#121316]/15 text-[#121316]",
+        badgeClass: "bg-[#111215]/10 border-[#111215]/20 text-[#111215]",
         offerClass: "bg-[#d92626] text-white",
-        titleClass: "text-[#121316]",
-        subtitleClass: "text-[#4c4f59]",
+        titleClass: "text-[#111215]",
+        subtitleClass: "text-[#4a4d57]",
         bodyClass: "text-[#32353d]",
-        primaryBtnClass: "bg-[#121316] text-white hover:bg-[#262830]",
+        primaryBtnClass: "bg-[#111215] text-white hover:bg-[#272930]",
         secondaryBtnClass:
-          "bg-white/75 hover:bg-white border border-[#121316]/15 text-[#121316]",
-        serviceCardClass: "bg-white/80 border-[#121316]/10 text-[#121316]",
+          "bg-white/90 hover:bg-white border border-[#111215]/20 text-[#111215]",
+        serviceCardClass: "bg-white/90 border-[#111215]/15 text-[#111215]",
         serviceSubText: "text-[#5a5e69]",
         controlClass:
-          "bg-white/75 hover:bg-white border border-[#121316]/15 text-[#121316]",
+          "bg-white/85 hover:bg-white border border-[#111215]/20 text-[#111215]",
       };
     case "crimson-noir":
       return {
@@ -53,18 +52,18 @@ function getThemeStyles(theme: PosterTheme, overlayOpacity: number) {
         )}) 0%, rgba(16, 17, 20, ${alpha}) 55%, rgba(217, 38, 38, 0.18) 100%)`,
         bottomScrim:
           "linear-gradient(to top, rgba(14, 15, 18, 0.94) 0%, rgba(14, 15, 18, 0.35) 55%, transparent 100%)",
-        badgeClass: "bg-white/12 border-white/15 text-white",
+        badgeClass: "bg-black/40 border-white/25 text-white",
         offerClass: "bg-[#d92626] text-white",
         titleClass: "text-white",
         subtitleClass: "text-zinc-300",
         bodyClass: "text-zinc-300",
         primaryBtnClass: "bg-[#d92626] text-white hover:bg-[#b91c1c]",
         secondaryBtnClass:
-          "bg-white/12 hover:bg-white/20 border border-white/20 text-white",
-        serviceCardClass: "bg-black/55 border-white/15 text-white",
+          "bg-black/50 hover:bg-black/75 border border-white/25 text-white",
+        serviceCardClass: "bg-black/75 border-white/20 text-white",
         serviceSubText: "text-zinc-300",
         controlClass:
-          "bg-black/55 hover:bg-black/80 border border-white/15 text-white",
+          "bg-black/70 hover:bg-black/90 border border-white/20 text-white",
       };
     case "slate-split":
       return {
@@ -77,18 +76,18 @@ function getThemeStyles(theme: PosterTheme, overlayOpacity: number) {
         )}) 100%)`,
         bottomScrim:
           "linear-gradient(to top, rgba(22, 24, 30, 0.88) 0%, rgba(22, 24, 30, 0.35) 50%, transparent 100%)",
-        badgeClass: "bg-white/14 border-white/20 text-white",
-        offerClass: "bg-white text-[#121316]",
+        badgeClass: "bg-black/35 border-white/25 text-white",
+        offerClass: "bg-white text-[#111215]",
         titleClass: "text-white",
         subtitleClass: "text-zinc-300",
         bodyClass: "text-zinc-200",
-        primaryBtnClass: "bg-white text-[#121316] hover:bg-zinc-200",
+        primaryBtnClass: "bg-white text-[#111215] hover:bg-zinc-200",
         secondaryBtnClass:
-          "bg-white/12 hover:bg-white/20 border border-white/20 text-white",
-        serviceCardClass: "bg-[#1d2028]/78 border-white/15 text-white",
+          "bg-black/40 hover:bg-black/65 border border-white/25 text-white",
+        serviceCardClass: "bg-[#1d2028]/90 border-white/20 text-white",
         serviceSubText: "text-zinc-300",
         controlClass:
-          "bg-[#1d2028]/75 hover:bg-[#262a34]/90 border border-white/18 text-white",
+          "bg-[#1d2028]/85 hover:bg-[#262a34] border border-white/20 text-white",
       };
     case "obsidian-glass":
     default:
@@ -102,18 +101,18 @@ function getThemeStyles(theme: PosterTheme, overlayOpacity: number) {
         )}) 100%)`,
         bottomScrim:
           "linear-gradient(to top, rgba(18, 19, 22, 0.92) 0%, rgba(18, 19, 22, 0.35) 55%, transparent 100%)",
-        badgeClass: "bg-white/12 border-white/15 text-white",
+        badgeClass: "bg-black/40 border-white/25 text-white",
         offerClass: "bg-[#d92626] text-white",
         titleClass: "text-white",
         subtitleClass: "text-zinc-300",
         bodyClass: "text-zinc-300",
-        primaryBtnClass: "bg-white text-[#121316] hover:bg-zinc-200",
+        primaryBtnClass: "bg-white text-[#111215] hover:bg-zinc-200",
         secondaryBtnClass:
-          "bg-white/12 hover:bg-white/20 border border-white/20 text-white",
-        serviceCardClass: "bg-[#141519]/75 border-white/15 text-white",
+          "bg-black/45 hover:bg-black/75 border border-white/25 text-white",
+        serviceCardClass: "bg-[#141519]/85 border-white/20 text-white",
         serviceSubText: "text-zinc-300",
         controlClass:
-          "bg-[#141519]/75 hover:bg-[#1f2128]/90 border border-white/15 text-white",
+          "bg-[#141519]/85 hover:bg-[#1f2128] border border-white/20 text-white",
       };
   }
 }
@@ -131,13 +130,16 @@ export function PosterSlideCanvas({
   const isCentered = poster.textAlignment === "center";
   const isLocalFile =
     poster.imageUrl.startsWith("data:") || poster.imageUrl.startsWith("http");
+  const showSecondaryCta =
+    Boolean(poster.secondaryCtaLabel?.trim()) &&
+    !poster.secondaryCtaHref?.trim().startsWith("/admin");
 
   return (
     <div
       className={`relative w-full h-full flex items-end ${
         compact
           ? "min-h-[300px] p-5 sm:p-7"
-          : "min-h-[440px] lg:min-h-[520px] p-6 sm:p-10 lg:p-12 pb-16 sm:pb-16"
+          : "min-h-[420px] lg:min-h-[500px] p-6 sm:p-10 lg:p-12 pb-16 sm:pb-16"
       }`}
     >
       {isLocalFile ? (
@@ -159,7 +161,7 @@ export function PosterSlideCanvas({
       )}
 
       <div
-        className="absolute inset-0 transition-all duration-500"
+        className="absolute inset-0"
         style={{ background: styles.backdropGradient }}
       />
       <div
@@ -190,14 +192,14 @@ export function PosterSlideCanvas({
           >
             {poster.badge && (
               <span
-                className={`px-3.5 py-1 rounded-full backdrop-blur-md border text-xs font-semibold tracking-wider uppercase ${styles.badgeClass}`}
+                className={`px-3 py-1 border text-xs font-semibold tracking-wider uppercase ${styles.badgeClass}`}
               >
                 {poster.badge}
               </span>
             )}
             {poster.offerPillText && (
               <span
-                className={`px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide ${styles.offerClass}`}
+                className={`px-3 py-1 text-xs font-semibold tracking-wide ${styles.offerClass}`}
               >
                 {poster.offerPillText}
               </span>
@@ -239,17 +241,17 @@ export function PosterSlideCanvas({
               {poster.primaryCtaLabel && (
                 <Link
                   href={poster.primaryCtaHref || "#catalog"}
-                  className={`px-6 py-3 rounded-full transition-all text-sm font-semibold inline-flex items-center gap-2 ${styles.primaryBtnClass}`}
+                  className={`px-6 py-3 transition-colors text-sm font-semibold inline-flex items-center gap-2 ${styles.primaryBtnClass}`}
                 >
                   <span>{poster.primaryCtaLabel}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
 
-              {poster.secondaryCtaLabel && (
+              {showSecondaryCta && (
                 <Link
-                  href={poster.secondaryCtaHref || "/admin"}
-                  className={`px-6 py-3 rounded-full backdrop-blur-md transition-all text-sm font-medium inline-flex items-center gap-2 ${styles.secondaryBtnClass}`}
+                  href={poster.secondaryCtaHref || "/shop/men"}
+                  className={`px-6 py-3 transition-colors text-sm font-medium inline-flex items-center gap-2 ${styles.secondaryBtnClass}`}
                 >
                   <span>{poster.secondaryCtaLabel}</span>
                 </Link>
@@ -258,11 +260,11 @@ export function PosterSlideCanvas({
           )}
         </div>
 
-        {/* Minimal iOS Floating Quick Pills */}
+        {/* Minimal Square Info Blocks */}
         {poster.showServiceCards && !isCentered && !compact && (
-          <div className="lg:col-span-5 flex flex-col gap-3 lg:items-end">
+          <div className="lg:col-span-5 flex flex-col gap-2.5 lg:items-end">
             <div
-              className={`w-full max-w-xs rounded-2xl px-4 py-3.5 backdrop-blur-xl border flex items-center gap-3 ${styles.serviceCardClass}`}
+              className={`w-full max-w-xs px-4 py-3.5 border flex items-center gap-3 ${styles.serviceCardClass}`}
             >
               <Store className="w-5 h-5 shrink-0" />
               <div>
@@ -274,7 +276,7 @@ export function PosterSlideCanvas({
             </div>
 
             <div
-              className={`w-full max-w-xs rounded-2xl px-4 py-3.5 backdrop-blur-xl border flex items-center gap-3 ${styles.serviceCardClass}`}
+              className={`w-full max-w-xs px-4 py-3.5 border flex items-center gap-3 ${styles.serviceCardClass}`}
             >
               <Truck className="w-5 h-5 shrink-0" />
               <div>
@@ -299,7 +301,6 @@ export function HeroPosterSlider() {
   const slides = activePosters.length > 0 ? activePosters : heroPosters;
 
   const [indexState, setIndexState] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
 
   const currentIdx = slides.length > 0 ? indexState % slides.length : 0;
@@ -309,7 +310,6 @@ export function HeroPosterSlider() {
     if (!posterSliderConfig.autoPlay || paused || slides.length <= 1) return;
     const ms = Math.max(3, posterSliderConfig.intervalSeconds) * 1000;
     const timer = window.setInterval(() => {
-      setDirection(1);
       setIndexState((prev) => (prev + 1) % slides.length);
     }, ms);
     return () => window.clearInterval(timer);
@@ -326,7 +326,6 @@ export function HeroPosterSlider() {
     activePoster.posterTheme,
     activePoster.overlayOpacity
   );
-  const isSilkSlide = posterSliderConfig.transitionStyle === "silk-slide";
 
   return (
     <section className="px-3 sm:px-6 pt-2">
@@ -334,59 +333,36 @@ export function HeroPosterSlider() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative rounded-[32px] overflow-hidden border border-line min-h-[440px] lg:min-h-[520px] shadow-lg"
+          className="relative overflow-hidden border border-line min-h-[420px] lg:min-h-[500px]"
         >
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
-            <motion.div
-              key={activePoster.id}
-              custom={direction}
-              initial={
-                isSilkSlide
-                  ? { opacity: 0, x: direction * 24 }
-                  : { opacity: 0 }
-              }
-              animate={{ opacity: 1, x: 0 }}
-              exit={
-                isSilkSlide
-                  ? { opacity: 0, x: direction * -24 }
-                  : { opacity: 0 }
-              }
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full h-full"
-            >
-              <PosterSlideCanvas
-                poster={activePoster}
-                freeAbovePaise={freeAbovePaise}
-              />
-            </motion.div>
-          </AnimatePresence>
+          <PosterSlideCanvas
+            poster={activePoster}
+            freeAbovePaise={freeAbovePaise}
+          />
 
           {slides.length > 1 && (
             <div className="absolute inset-x-5 sm:inset-x-8 bottom-4 z-20 flex items-center justify-between gap-4 pointer-events-none">
-              <div className="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-xl bg-black/25 border border-white/15">
+              <div className="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 bg-black/50 border border-white/20">
                 {slides.map((slide, idx) => (
                   <button
                     key={slide.id}
                     type="button"
-                    onClick={() => {
-                      setDirection(idx >= currentIdx ? 1 : -1);
-                      setIndexState(idx);
-                    }}
+                    onClick={() => setIndexState(idx)}
                     aria-label={`Slide ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    className={`h-1.5 transition-all duration-150 cursor-pointer ${
                       idx === currentIdx
                         ? "w-6 bg-white"
-                        : "w-1.5 bg-white/40 hover:bg-white/70"
+                        : "w-2 bg-white/40 hover:bg-white/75"
                     }`}
                   />
                 ))}
               </div>
 
-              <div className="pointer-events-auto flex items-center gap-1.5">
+              <div className="pointer-events-auto flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setPaused((p) => !p)}
-                  className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${styles.controlClass}`}
+                  className={`p-2 transition-colors cursor-pointer ${styles.controlClass}`}
                   aria-label="Toggle autoplay"
                 >
                   {paused ? (
@@ -397,24 +373,22 @@ export function HeroPosterSlider() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setDirection(-1);
+                  onClick={() =>
                     setIndexState(
                       (prev) => (prev - 1 + slides.length) % slides.length
-                    );
-                  }}
-                  className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${styles.controlClass}`}
+                    )
+                  }
+                  className={`p-2 transition-colors cursor-pointer ${styles.controlClass}`}
                   aria-label="Previous poster"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setDirection(1);
-                    setIndexState((prev) => (prev + 1) % slides.length);
-                  }}
-                  className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${styles.controlClass}`}
+                  onClick={() =>
+                    setIndexState((prev) => (prev + 1) % slides.length)
+                  }
+                  className={`p-2 transition-colors cursor-pointer ${styles.controlClass}`}
                   aria-label="Next poster"
                 >
                   <ChevronRight className="w-4 h-4" />

@@ -40,10 +40,10 @@ export default function AdminLoginPage() {
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-12">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md glass-dark rounded-[32px] p-7 sm:p-9 space-y-5"
+        className="w-full max-w-md glass-dark p-7 sm:p-9 space-y-5"
       >
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-crimson text-white flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 bg-crimson text-white flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
         </div>
 
         {error && (
-          <div className="rounded-2xl bg-crimson/20 border border-crimson/50 px-4 py-2.5 text-sm text-white">
+          <div className="bg-crimson/20 border border-crimson/50 px-4 py-2.5 text-sm text-white">
             {error}
           </div>
         )}
@@ -73,7 +73,7 @@ export default function AdminLoginPage() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="Staff phone or email"
-              className="w-full rounded-2xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
+              className="w-full bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
             />
           </div>
 
@@ -82,14 +82,14 @@ export default function AdminLoginPage() {
               Passcode
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-zinc-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 required
                 type="password"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 placeholder="Enter admin passcode"
-                className="w-full rounded-2xl bg-white/10 border border-white/15 pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
+                className="w-full bg-white/10 border border-white/15 pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
               />
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="btn-crimson w-full py-3.5 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-50"
+          className="btn-crimson w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
         >
           {loading ? "Verifying..." : "Sign In to Admin"}
         </button>

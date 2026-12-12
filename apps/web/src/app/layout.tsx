@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { MSquareProvider } from "@/context/msquare-store";
 import { AppShell } from "@/components/shell/app-shell";
+import { getAdminSession, getCustomerSession } from "@/lib/auth-session";
+import { isGoogleAuthConfigured } from "@/lib/better-auth";
+import {
+  AdminScopedOps,
+  getAdminScopedOps,
+  getPublicStoreSnapshot,
+  PublicStoreSnapshot,
+} from "@/lib/store-repository";
+
+export const dynamic = "force-dynamic";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://m-square-gilt.vercel.app";
@@ -48,16 +58,60 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let publicSnapshot: PublicStoreSnapshot | null = null;
+  let initialOps: AdminScopedOps | null = null;
+  let customerSession: {
+    name: string;
+    phone: string;
+    email?: string | null;
+    image?: string | null;
+    defaultLocationId?: string | null;
+    defaultAddress?: string | null;
+  } | null = null;
+
+  try {
+    const [snapshot, adminSession, customer] = await Promise.all([
+      getPublicStoreSnapshot(),
+      getAdminSession(),
+      getCustomerSession(),
+    ]);
+    publicSnapshot = snapshot;
+    if (customer) {
+      customerSession = {
+        name: customer.name,
+        phone: customer.phone,
+        email: customer.email ?? null,
+        image: customer.image ?? null,
+        defaultLocationId: customer.defaultLocationId ?? null,
+        defaultAddress: customer.defaultAddress ?? null,
+      };
+    }
+    if (adminSession) {
+      initialOps = await getAdminScopedOps();
+    } else if (customer) {
+      initialOps = await getAdminScopedOps({
+        phone: customer.phone,
+        email: customer.email ?? undefined,
+      });
+    }
+  } catch (err) {
+    console.error("RootLayout DB snapshot warning:", err);
+  }
+
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-canvas text-ink selection:bg-crimson selection:text-crimson-ink">
-        <div className="msq-ambient-backdrop" aria-hidden="true" />
-        <MSquareProvider>
+        <MSquareProvider
+          initialSnapshot={publicSnapshot}
+          initialOps={initialOps}
+          initialCustomer={customerSession}
+          initialGoogleAuthEnabled={isGoogleAuthConfigured()}
+        >
           <AppShell>{children}</AppShell>
         </MSquareProvider>
       </body>

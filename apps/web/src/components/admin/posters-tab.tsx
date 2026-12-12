@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState } from"react";
 import {
   ArrowDown,
   ArrowUp,
@@ -10,12 +10,12 @@ import {
   Plus,
   Trash2,
   Upload,
-} from "lucide-react";
-import { useMSquare } from "@/context/msquare-store";
-import { POSTER_THEME_PRESETS, STUDIO_IMAGE_GALLERY } from "@/lib/seed-data";
-import { HeroPoster, PosterTheme } from "@/lib/types";
-import { PosterSlideCanvas } from "@/components/home/hero-poster-slider";
-import { compressAndUploadImage } from "@/lib/upload-client";
+} from"lucide-react";
+import { useMSquare } from"@/context/msquare-store";
+import { POSTER_THEME_PRESETS, STUDIO_IMAGE_GALLERY } from"@/lib/catalog-constants";
+import { HeroPoster, PosterTheme } from"@/lib/types";
+import { PosterSlideCanvas } from"@/components/home/hero-poster-slider";
+import { compressAndUploadImage } from"@/lib/upload-client";
 
 export function AdminPostersTab() {
   const {
@@ -30,7 +30,7 @@ export function AdminPostersTab() {
   } = useMSquare();
 
   const [selectedPosterId, setSelectedPosterId] = useState<string>(
-    heroPosters[0]?.id ?? ""
+    heroPosters[0]?.id ??""
   );
   const [uploadNotice, setUploadNotice] = useState<string | null>(null);
 
@@ -40,19 +40,19 @@ export function AdminPostersTab() {
   const handleCreatePoster = () => {
     const created = addHeroPoster({
       isActive: true,
-      badge: "DAILY OFFER",
-      headlineLine1: "New Arrival.",
-      headlineLine2: "Today Only.",
-      description: "Chikhli Pickup ₹0 · Navsari & Valsad 24–48h.",
-      offerPillText: "20% OFF",
-      primaryCtaLabel: "Shop Now",
-      primaryCtaHref: "#catalog",
-      secondaryCtaLabel: "Men",
-      secondaryCtaHref: "/shop/men",
-      imageUrl: "/images/hoodie.jpg",
-      posterTheme: "crimson-noir",
+      badge:"DAILY OFFER",
+      headlineLine1:"New Arrival.",
+      headlineLine2:"Today Only.",
+      description:"Chikhli Pickup ₹0 · Navsari & Valsad 24–48h.",
+      offerPillText:"20% OFF",
+      primaryCtaLabel:"Shop Now",
+      primaryCtaHref:"#catalog",
+      secondaryCtaLabel:"Men",
+      secondaryCtaHref:"/shop/men",
+      imageUrl:"/images/hoodie.jpg",
+      posterTheme:"crimson-noir",
       overlayOpacity: 62,
-      textAlignment: "left",
+      textAlignment:"left",
       showServiceCards: true,
     });
     setSelectedPosterId(created.id);
@@ -63,7 +63,7 @@ export function AdminPostersTab() {
     void _ignored;
     const copy = addHeroPoster({
       ...rest,
-      headlineLine1: `${rest.headlineLine1} (Copy)`,
+      headlineLine1:`${rest.headlineLine1} (Copy)`,
     });
     setSelectedPosterId(copy.id);
   };
@@ -73,20 +73,20 @@ export function AdminPostersTab() {
     if (!file || !selectedPoster) return;
     try {
       setUploadNotice("Uploading...");
-      const blobUrl = await compressAndUploadImage(file, "posters", 1440);
+      const blobUrl = await compressAndUploadImage(file,"posters", 1440);
       updateHeroPoster(selectedPoster.id, { imageUrl: blobUrl });
       setUploadNotice("Saved to Cloud");
       setTimeout(() => setUploadNotice(null), 2200);
     } catch {
       setUploadNotice("Upload failed");
     }
-    e.target.value = "";
+    e.target.value ="";
   };
 
   return (
     <div className="space-y-5">
       {/* Top Bar */}
-      <div className="glass-surface rounded-[28px] p-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="glass-surface p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-ink">Offer Posters</h2>
           <p className="text-sm text-ink-muted">
@@ -102,13 +102,13 @@ export function AdminPostersTab() {
                 autoPlay: !posterSliderConfig.autoPlay,
               })
             }
-            className={`px-3.5 py-2 rounded-full font-medium cursor-pointer ${
+            className={`px-3.5 py-2 font-medium cursor-pointer ${
               posterSliderConfig.autoPlay
-                ? "bg-accent text-accent-ink"
-                : "bg-field text-ink-soft"
+                ?"bg-accent text-accent-ink"
+                :"bg-field text-ink-soft"
             }`}
           >
-            Auto: {posterSliderConfig.autoPlay ? "ON" : "OFF"}
+            Auto: {posterSliderConfig.autoPlay ?"ON" :"OFF"}
           </button>
 
           <select
@@ -118,7 +118,7 @@ export function AdminPostersTab() {
                 intervalSeconds: Number(e.target.value),
               })
             }
-            className="rounded-full bg-field-solid border border-line px-3 py-2 font-mono text-ink"
+            className="bg-field-solid border border-line px-3 py-2 font-mono text-ink"
           >
             <option value={4}>4s</option>
             <option value={6}>6s</option>
@@ -130,10 +130,10 @@ export function AdminPostersTab() {
             value={posterSliderConfig.transitionStyle}
             onChange={(e) =>
               updatePosterSliderConfig({
-                transitionStyle: e.target.value as "silk-slide" | "smooth-fade",
+                transitionStyle: e.target.value as"silk-slide" |"smooth-fade",
               })
             }
-            className="rounded-full bg-field-solid border border-line px-3 py-2 text-ink"
+            className="bg-field-solid border border-line px-3 py-2 text-ink"
           >
             <option value="silk-slide">Slide</option>
             <option value="smooth-fade">Fade</option>
@@ -142,7 +142,7 @@ export function AdminPostersTab() {
           <button
             type="button"
             onClick={handleCreatePoster}
-            className="btn-crimson px-4 py-2 rounded-full font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="btn-crimson px-4 py-2 font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Poster</span>
@@ -152,16 +152,16 @@ export function AdminPostersTab() {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Slide Selector */}
-        <div className="xl:col-span-4 glass-surface rounded-[28px] p-4 space-y-2.5">
+        <div className="xl:col-span-4 glass-surface p-4 space-y-2.5">
           {heroPosters.map((poster, idx) => {
             const isSelected = selectedPoster?.id === poster.id;
             return (
               <div
                 key={poster.id}
-                className={`rounded-2xl p-3 border transition-all ${
+                className={`p-3 border transition-all ${
                   isSelected
-                    ? "bg-field border-ink ring-1 ring-ink"
-                    : "bg-field/50 border-line"
+                    ?"bg-field border-ink ring-1 ring-ink"
+                    :"bg-field/50 border-line"
                 }`}
               >
                 <button
@@ -173,7 +173,7 @@ export function AdminPostersTab() {
                   <img
                     src={poster.imageUrl}
                     alt={poster.headlineLine1}
-                    className="w-12 h-14 rounded-xl object-cover border border-line shrink-0"
+                    className="w-12 h-14 object-cover border border-line shrink-0"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
@@ -181,13 +181,13 @@ export function AdminPostersTab() {
                         #{idx + 1}
                       </span>
                       <span
-                        className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                        className={`text-xs font-semibold px-2.5 py-0.5 ${
                           poster.isActive
-                            ? "bg-crimson text-white"
-                            : "bg-field text-ink-muted"
+                            ?"bg-crimson text-white"
+                            :"bg-field text-ink-muted"
                         }`}
                       >
-                        {poster.isActive ? "Live" : "Hidden"}
+                        {poster.isActive ?"Live" :"Hidden"}
                       </span>
                     </div>
                     <div className="text-sm font-semibold text-ink truncate mt-1">
@@ -202,7 +202,7 @@ export function AdminPostersTab() {
                     onClick={() =>
                       updateHeroPoster(poster.id, { isActive: !poster.isActive })
                     }
-                    className="glass-pill p-1.5 rounded-full text-ink-soft hover:text-ink cursor-pointer"
+                    className="glass-pill p-1.5 text-ink-soft hover:text-ink cursor-pointer"
                   >
                     {poster.isActive ? (
                       <Eye className="w-3.5 h-3.5" />
@@ -213,23 +213,23 @@ export function AdminPostersTab() {
                   <button
                     type="button"
                     disabled={idx === 0}
-                    onClick={() => moveHeroPoster(poster.id, "up")}
-                    className="glass-pill p-1.5 rounded-full text-ink-soft hover:text-ink disabled:opacity-30 cursor-pointer"
+                    onClick={() => moveHeroPoster(poster.id,"up")}
+                    className="glass-pill p-1.5 text-ink-soft hover:text-ink disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     disabled={idx === heroPosters.length - 1}
-                    onClick={() => moveHeroPoster(poster.id, "down")}
-                    className="glass-pill p-1.5 rounded-full text-ink-soft hover:text-ink disabled:opacity-30 cursor-pointer"
+                    onClick={() => moveHeroPoster(poster.id,"down")}
+                    className="glass-pill p-1.5 text-ink-soft hover:text-ink disabled:opacity-30 cursor-pointer"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDuplicate(poster)}
-                    className="glass-pill p-1.5 rounded-full text-ink-soft hover:text-ink cursor-pointer"
+                    className="glass-pill p-1.5 text-ink-soft hover:text-ink cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                   </button>
@@ -237,7 +237,7 @@ export function AdminPostersTab() {
                     type="button"
                     disabled={heroPosters.length <= 1}
                     onClick={() => deleteHeroPoster(poster.id)}
-                    className="glass-pill p-1.5 rounded-full text-ink-soft hover:text-crimson disabled:opacity-30 cursor-pointer"
+                    className="glass-pill p-1.5 text-ink-soft hover:text-crimson disabled:opacity-30 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -250,8 +250,8 @@ export function AdminPostersTab() {
         {/* Live Preview & Controls */}
         {selectedPoster && (
           <div className="xl:col-span-8 space-y-5">
-            <div className="glass-surface rounded-[28px] p-3">
-              <div className="rounded-[22px] overflow-hidden border border-line">
+            <div className="glass-surface p-3">
+              <div className="overflow-hidden border border-line">
                 <PosterSlideCanvas
                   poster={selectedPoster}
                   freeAbovePaise={freeAbovePaise}
@@ -261,7 +261,7 @@ export function AdminPostersTab() {
             </div>
 
             {/* Theme Presets */}
-            <div className="glass-surface rounded-[28px] p-5 space-y-4">
+            <div className="glass-surface p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-ink">
                   Poster Theme
@@ -285,14 +285,14 @@ export function AdminPostersTab() {
                           posterTheme: preset.id as PosterTheme,
                         })
                       }
-                      className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`p-3 border text-left transition-all cursor-pointer ${
                         active
-                          ? "border-crimson ring-1 ring-crimson bg-field"
-                          : "border-line bg-field/50"
+                          ?"border-crimson ring-1 ring-crimson bg-field"
+                          :"border-line bg-field/50"
                       }`}
                     >
                       <span
-                        className="w-7 h-7 rounded-full border border-line-strong flex items-center justify-center text-xs font-bold mb-1.5"
+                        className="w-7 h-7 border border-line-strong flex items-center justify-center text-xs font-bold mb-1.5"
                         style={{
                           backgroundColor: preset.swatchBg,
                           color: preset.swatchText,
@@ -333,7 +333,7 @@ export function AdminPostersTab() {
                 <div>
                   <span className="block text-ink-muted mb-1">Alignment</span>
                   <div className="grid grid-cols-2 gap-1.5">
-                    {(["left", "center"] as const).map((align) => (
+                    {(["left","center"] as const).map((align) => (
                       <button
                         key={align}
                         type="button"
@@ -342,10 +342,10 @@ export function AdminPostersTab() {
                             textAlignment: align,
                           })
                         }
-                        className={`py-2 rounded-full text-sm capitalize cursor-pointer ${
+                        className={`py-2 text-sm capitalize cursor-pointer ${
                           selectedPoster.textAlignment === align
-                            ? "bg-accent text-accent-ink font-semibold"
-                            : "bg-field text-ink-soft"
+                            ?"bg-accent text-accent-ink font-semibold"
+                            :"bg-field text-ink-soft"
                         }`}
                       >
                         {align}
@@ -365,20 +365,20 @@ export function AdminPostersTab() {
                         showServiceCards: !selectedPoster.showServiceCards,
                       })
                     }
-                    className={`w-full py-2 rounded-full text-sm font-semibold cursor-pointer ${
+                    className={`w-full py-2 text-sm font-semibold cursor-pointer ${
                       selectedPoster.showServiceCards
-                        ? "bg-accent text-accent-ink"
-                        : "bg-field text-ink-soft"
+                        ?"bg-accent text-accent-ink"
+                        :"bg-field text-ink-soft"
                     }`}
                   >
-                    {selectedPoster.showServiceCards ? "Visible" : "Hidden"}
+                    {selectedPoster.showServiceCards ?"Visible" :"Hidden"}
                   </button>
                 </div>
               </div>
             </div>
 
             {/* Text & Image Inputs */}
-            <div className="glass-surface rounded-[28px] p-5 space-y-4 text-sm">
+            <div className="glass-surface p-5 space-y-4 text-sm">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
                   type="text"
@@ -389,7 +389,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Badge (e.g. DROP 01)"
-                  className="rounded-2xl bg-field border border-line px-3.5 py-2.5 text-ink"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink"
                 />
                 <input
                   type="text"
@@ -400,7 +400,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Offer Pill (e.g. 25% OFF)"
-                  className="rounded-2xl bg-field border border-line px-3.5 py-2.5 text-ink"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink"
                 />
                 <input
                   type="text"
@@ -411,7 +411,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Headline 1"
-                  className="rounded-2xl bg-field border border-line px-3.5 py-2.5 text-ink font-semibold"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink font-semibold"
                 />
                 <input
                   type="text"
@@ -422,7 +422,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Headline 2"
-                  className="rounded-2xl bg-field border border-line px-3.5 py-2.5 text-ink"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink"
                 />
               </div>
 
@@ -435,7 +435,7 @@ export function AdminPostersTab() {
                   })
                 }
                 placeholder="Short 1-line subtitle"
-                className="w-full rounded-2xl bg-field border border-line px-3.5 py-2.5 text-ink"
+                className="w-full bg-field border border-line px-3.5 py-2.5 text-ink"
               />
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -448,7 +448,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Button 1"
-                  className="rounded-2xl bg-field border border-line px-3 py-2 text-ink"
+                  className="bg-field border border-line px-3 py-2 text-ink"
                 />
                 <input
                   type="text"
@@ -459,7 +459,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="#catalog"
-                  className="rounded-2xl bg-field border border-line px-3 py-2 font-mono text-ink-muted"
+                  className="bg-field border border-line px-3 py-2 font-mono text-ink-muted"
                 />
                 <input
                   type="text"
@@ -470,7 +470,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Button 2"
-                  className="rounded-2xl bg-field border border-line px-3 py-2 text-ink"
+                  className="bg-field border border-line px-3 py-2 text-ink"
                 />
                 <input
                   type="text"
@@ -480,15 +480,15 @@ export function AdminPostersTab() {
                       secondaryCtaHref: e.target.value,
                     })
                   }
-                  placeholder="/admin"
-                  className="rounded-2xl bg-field border border-line px-3 py-2 font-mono text-ink-muted"
+                  placeholder="/shop/men"
+                  className="bg-field border border-line px-3 py-2 font-mono text-ink-muted"
                 />
               </div>
 
               <div className="pt-2 border-t border-line space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-ink">Poster Image</span>
-                  <label className="btn-monochrome px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                  <label className="btn-monochrome px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload</span>
                     <input
@@ -512,10 +512,10 @@ export function AdminPostersTab() {
                             imageUrl: img.url,
                           })
                         }
-                        className={`rounded-2xl overflow-hidden border aspect-[3/4] cursor-pointer ${
+                        className={`overflow-hidden border aspect-[3/4] cursor-pointer ${
                           active
-                            ? "ring-2 ring-crimson border-crimson"
-                            : "border-line opacity-80 hover:opacity-100"
+                            ?"ring-2 ring-crimson border-crimson"
+                            :"border-line opacity-80 hover:opacity-100"
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}

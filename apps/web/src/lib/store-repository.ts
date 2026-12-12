@@ -122,7 +122,7 @@ export function mapOrderRow(row: OrderWithItems): Order {
   };
 }
 
-export async function getPublicStoreSnapshot(): Promise<{
+export interface PublicStoreSnapshot {
   audiences: AudienceConfig[];
   products: Product[];
   priceSchedules: PriceSchedule[];
@@ -132,7 +132,15 @@ export async function getPublicStoreSnapshot(): Promise<{
   razorpayEnabled: boolean;
   heroPosters: HeroPoster[];
   posterSliderConfig: PosterSliderConfig;
-}> {
+}
+
+export interface AdminScopedOps {
+  orders: Order[];
+  exchanges: ExchangeRequest[];
+  movements: InventoryMovement[];
+}
+
+export async function getPublicStoreSnapshot(): Promise<PublicStoreSnapshot> {
   const prisma = getPrisma();
 
   const [
@@ -227,11 +235,7 @@ export async function getPublicStoreSnapshot(): Promise<{
 export async function getAdminScopedOps(filter?: {
   phone?: string;
   email?: string;
-}): Promise<{
-  orders: Order[];
-  exchanges: ExchangeRequest[];
-  movements: InventoryMovement[];
-}> {
+}): Promise<AdminScopedOps> {
   const prisma = getPrisma();
   const cleanPhoneSuffix = filter?.phone?.replace(/\D/g, "").slice(-10) || "";
   const cleanEmail = filter?.email?.trim().toLowerCase() || "";

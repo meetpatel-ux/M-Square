@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { Check, Clock } from "lucide-react";
-import { useMSquare } from "@/context/msquare-store";
-import { DiscountType, Product, ProductVariant } from "@/lib/types";
-import { formatINR, resolveVariantPrice } from "@/lib/pricing-engine";
+import React, { useState } from"react";
+import { Check, Clock } from"lucide-react";
+import { useMSquare } from"@/context/msquare-store";
+import { DiscountType, Product, ProductVariant } from"@/lib/types";
+import { formatINR, resolveVariantPrice } from"@/lib/pricing-engine";
 
 function VariantPricingRow({
   product,
@@ -21,7 +21,7 @@ function VariantPricingRow({
     variant.discountType
   );
   const [discountValue, setDiscountValue] = useState(
-    discountType === "FLAT"
+    discountType ==="FLAT"
       ? String(Math.round(variant.discountValue / 100))
       : String(variant.discountValue)
   );
@@ -37,9 +37,9 @@ function VariantPricingRow({
     );
     const parsedDiscountRaw = Math.max(0, Number(discountValue || 0));
     const finalDiscountVal =
-      discountType === "FLAT"
+      discountType ==="FLAT"
         ? Math.round(parsedDiscountRaw * 100)
-        : discountType === "PERCENT"
+        : discountType ==="PERCENT"
         ? Math.min(90, Math.round(parsedDiscountRaw))
         : 0;
 
@@ -67,7 +67,7 @@ function VariantPricingRow({
           min={1}
           value={priceRupees}
           onChange={(e) => setPriceRupees(e.target.value)}
-          className="w-22 rounded-xl bg-field border border-line px-3 py-2 text-sm font-mono text-ink"
+          className="w-22 bg-field border border-line px-3 py-2 text-sm font-mono text-ink"
         />
       </td>
       <td className="py-3.5 pr-3">
@@ -76,9 +76,9 @@ function VariantPricingRow({
           onChange={(e) => {
             const nextType = e.target.value as DiscountType;
             setDiscountType(nextType);
-            if (nextType === "NONE") setDiscountValue("0");
+            if (nextType ==="NONE") setDiscountValue("0");
           }}
-          className="rounded-xl bg-field-solid border border-line px-3 py-2 text-sm text-ink"
+          className="bg-field-solid border border-line px-3 py-2 text-sm text-ink"
         >
           <option value="NONE">None</option>
           <option value="PERCENT">% Off</option>
@@ -89,23 +89,23 @@ function VariantPricingRow({
         <input
           type="number"
           min={0}
-          disabled={discountType === "NONE"}
+          disabled={discountType ==="NONE"}
           value={discountValue}
           onChange={(e) => setDiscountValue(e.target.value)}
-          className="w-18 rounded-xl bg-field border border-line px-3 py-2 text-sm font-mono text-ink disabled:opacity-40"
+          className="w-18 bg-field border border-line px-3 py-2 text-sm font-mono text-ink disabled:opacity-40"
         />
       </td>
       <td className="py-3.5 pr-3">
         <button
           type="button"
           onClick={() => setIsPremium((v) => !v)}
-          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
+          className={`px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
             isPremium
-              ? "bg-crimson text-white"
-              : "bg-field text-ink-soft"
+              ?"bg-crimson text-white"
+              :"bg-field text-ink-soft"
           }`}
         >
-          {isPremium ? "Premium" : "Regular"}
+          {isPremium ?"Premium" :"Regular"}
         </button>
       </td>
       <td className="py-3.5 pr-3 font-mono text-sm font-bold text-ink">
@@ -115,7 +115,7 @@ function VariantPricingRow({
         <button
           type="button"
           onClick={handleSave}
-          className="btn-monochrome px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+          className="btn-monochrome px-4 py-2 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
         >
           {savedToast ? (
             <>
@@ -136,7 +136,7 @@ export function AdminPricingTab() {
 
   return (
     <div className="space-y-5">
-      <div className="glass-surface rounded-[28px] p-5 space-y-4">
+      <div className="glass-surface p-5 space-y-4">
         <div>
           <h2 className="text-xl font-semibold text-ink">Dynamic Pricing</h2>
           <p className="text-sm text-ink-muted">
@@ -148,7 +148,7 @@ export function AdminPricingTab() {
           {priceSchedules.map((sched) => (
             <div
               key={sched.id}
-              className="rounded-2xl bg-field border border-line px-4 py-3 flex items-center gap-4"
+              className="bg-field border border-line px-4 py-3 flex items-center gap-4"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink">
                 <Clock className="w-4 h-4 text-crimson" />
@@ -159,20 +159,20 @@ export function AdminPricingTab() {
               <button
                 type="button"
                 onClick={() => toggleScheduleActive(sched.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${
+                className={`px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
                   sched.isActive
-                    ? "bg-crimson text-white"
-                    : "bg-accent text-accent-ink"
+                    ?"bg-crimson text-white"
+                    :"bg-accent text-accent-ink"
                 }`}
               >
-                {sched.isActive ? "Active" : "Enable"}
+                {sched.isActive ?"Active" :"Enable"}
               </button>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="glass-surface rounded-[28px] p-5 overflow-x-auto">
+      <div className="glass-surface p-5 overflow-x-auto">
         <table className="w-full text-left min-w-[720px]">
           <thead>
             <tr className="border-b border-line text-xs font-mono uppercase text-ink-muted">

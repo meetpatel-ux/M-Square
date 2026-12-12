@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { CheckCircle2, KeyRound } from "lucide-react";
+import React, { useState } from"react";
+import { CheckCircle2, KeyRound } from"lucide-react";
 
 export function StaffSecurityCard() {
   const [currentPasscode, setCurrentPasscode] = useState("");
@@ -17,8 +17,8 @@ export function StaffSecurityCard() {
     setSaving(true);
     try {
       const res = await fetch("/api/admin/staff/password", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        method:"PATCH",
+        headers: {"Content-Type":"application/json" },
         body: JSON.stringify({ currentPasscode, newPasscode }),
       });
       const data = (await res.json()) as {
@@ -27,9 +27,9 @@ export function StaffSecurityCard() {
         error?: string;
       };
       if (!res.ok || !data.ok) {
-        setErrorMsg(data.error || "Could not update passcode.");
+        setErrorMsg(data.error ||"Could not update passcode.");
       } else {
-        setStatusMsg(data.message || "Admin passcode updated.");
+        setStatusMsg(data.message ||"Admin passcode updated.");
         setCurrentPasscode("");
         setNewPasscode("");
       }
@@ -43,7 +43,7 @@ export function StaffSecurityCard() {
   return (
     <form
       onSubmit={handleUpdatePasscode}
-      className="glass-surface rounded-[28px] p-5 space-y-4"
+      className="glass-surface p-5 space-y-4"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export function StaffSecurityCard() {
       </div>
 
       {errorMsg && (
-        <div className="rounded-2xl bg-crimson/15 border border-crimson/35 px-3.5 py-2 text-xs font-medium text-crimson">
+        <div className="bg-crimson/15 border border-crimson/35 px-3.5 py-2 text-xs font-medium text-crimson">
           {errorMsg}
         </div>
       )}
@@ -73,7 +73,7 @@ export function StaffSecurityCard() {
           value={currentPasscode}
           onChange={(e) => setCurrentPasscode(e.target.value)}
           placeholder="Current passcode"
-          className="rounded-2xl bg-field border border-line px-3.5 py-2.5 text-sm text-ink"
+          className="bg-field border border-line px-3.5 py-2.5 text-sm text-ink"
         />
         <input
           required
@@ -82,14 +82,14 @@ export function StaffSecurityCard() {
           value={newPasscode}
           onChange={(e) => setNewPasscode(e.target.value)}
           placeholder="New personal passcode (8+ chars)"
-          className="rounded-2xl bg-field border border-line px-3.5 py-2.5 text-sm text-ink"
+          className="bg-field border border-line px-3.5 py-2.5 text-sm text-ink"
         />
         <button
           type="submit"
           disabled={saving}
-          className="btn-monochrome rounded-full py-2.5 px-5 text-sm font-semibold cursor-pointer disabled:opacity-50"
+          className="btn-monochrome py-2.5 px-5 text-sm font-semibold cursor-pointer disabled:opacity-50"
         >
-          {saving ? "Saving..." : "Save Personal Passcode"}
+          {saving ?"Saving..." :"Save Personal Passcode"}
         </button>
       </div>
     </form>

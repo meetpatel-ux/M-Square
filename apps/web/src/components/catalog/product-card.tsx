@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
 import { Eye, Plus } from "lucide-react";
 import { Product } from "@/lib/types";
 import { useMSquare } from "@/context/msquare-store";
@@ -18,7 +17,6 @@ interface ProductCardProps {
 export function ProductCard({
   product,
   onQuickView,
-  index = 0,
 }: ProductCardProps) {
   const { priceSchedules, openConfirmAdd } = useMSquare();
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
@@ -43,19 +41,9 @@ export function ProductCard({
   const isRedPill = Boolean(pricing.discountLabel || pricing.isPremiumDiscount);
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{
-        duration: 0.45,
-        delay: Math.min(index * 0.04, 0.2),
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="glass-card rounded-[26px] p-2.5 flex flex-col gap-3 group"
-    >
-      {/* Rounded Squircle Image */}
-      <div className="relative aspect-[3/4] rounded-[20px] overflow-hidden bg-field">
+    <article className="glass-card p-2.5 flex flex-col gap-3 group">
+      {/* Square Image Container */}
+      <div className="relative aspect-[3/4] overflow-hidden bg-field">
         <Link
           href={`/product/${product.slug}`}
           className="block relative w-full h-full"
@@ -65,13 +53,13 @@ export function ProductCard({
             alt={product.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover msq-photo-soft group-hover:scale-[1.03]"
+            className="object-cover msq-photo-soft"
           />
         </Link>
 
         {pillText && (
           <span
-            className={`absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase pointer-events-none ${
+            className={`absolute top-2.5 left-2.5 px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase pointer-events-none ${
               isRedPill
                 ? "bg-crimson text-crimson-ink"
                 : "bg-dark-card text-dark-card-ink"
@@ -85,7 +73,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={() => onQuickView(product)}
-            className="absolute top-2.5 right-2.5 p-2 rounded-full bg-white/85 text-[#121316] shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-250 cursor-pointer"
+            className="absolute top-2.5 right-2.5 p-2 bg-white text-[#111215] border border-line opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150 cursor-pointer"
             aria-label={`Quick view ${product.title}`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -93,8 +81,8 @@ export function ProductCard({
         )}
       </div>
 
-      {/* Title, Always-Visible Easy Size Pills, Price & Confirm Add Trigger */}
-      <div className="px-1.5 pb-1.5 flex flex-col gap-2.5">
+      {/* Title, Sizes, Price & Add */}
+      <div className="px-1 pb-1 flex flex-col gap-2.5">
         <Link
           href={`/product/${product.slug}`}
           className="text-base font-semibold text-ink hover:text-crimson transition-colors leading-snug line-clamp-1"
@@ -102,8 +90,7 @@ export function ProductCard({
           {product.title}
         </Link>
 
-        {/* Always-Visible Easy Size Selection Directly on Card */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1">
           {product.variants.map((variant, idx) => {
             const vAvail = Math.max(
               0,
@@ -116,7 +103,7 @@ export function ProductCard({
                 type="button"
                 disabled={vAvail === 0}
                 onClick={() => setSelectedVariantIdx(idx)}
-                className={`px-2.5 py-1 rounded-full text-xs font-mono font-semibold border transition-all cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                   selected
                     ? "bg-accent text-accent-ink border-transparent"
                     : "bg-field text-ink-soft border-line hover:border-line-strong"
@@ -144,13 +131,13 @@ export function ProductCard({
             type="button"
             onClick={() => openConfirmAdd(product.id, activeVariant.id)}
             disabled={avail <= 0}
-            className="btn-crimson px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-40"
+            className="btn-crimson px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1 cursor-pointer disabled:opacity-40"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add</span>
           </button>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

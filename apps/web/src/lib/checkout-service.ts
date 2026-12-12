@@ -4,7 +4,7 @@ import {
   CartSummaryQuote,
 } from "@/lib/pricing-engine";
 import { getPublicStoreSnapshot, mapOrderRow } from "@/lib/store-repository";
-import { NAVSARI_VALSAD_LOCATIONS } from "@/lib/seed-data";
+import { NAVSARI_VALSAD_LOCATIONS } from "@/lib/catalog-constants";
 import { CartItem, DistrictLocation, FulfillmentMode, Order } from "@/lib/types";
 import type { Prisma } from "@/generated/prisma/client";
 

@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { CheckCircle2, Plus, Search, Trash2 } from "lucide-react";
-import { useMSquare } from "@/context/msquare-store";
-import { formatINR, resolveVariantPrice } from "@/lib/pricing-engine";
-import { Order } from "@/lib/types";
+import React, { useMemo, useState } from"react";
+import { CheckCircle2, Plus, Search, Trash2 } from"lucide-react";
+import { useMSquare } from"@/context/msquare-store";
+import { formatINR, resolveVariantPrice } from"@/lib/pricing-engine";
+import { Order } from"@/lib/types";
 
 interface PosLine {
   productId: string;
@@ -24,7 +24,7 @@ export function AdminPosTab() {
   const [customerPhone, setCustomerPhone] = useState("");
   const [extraDiscountRupees, setExtraDiscountRupees] = useState("0");
   const [paymentMethod, setPaymentMethod] = useState<
-    "COUNTER_UPI" | "COUNTER_CASH"
+"COUNTER_UPI" |"COUNTER_CASH"
   >("COUNTER_UPI");
   const [lastPosOrder, setLastPosOrder] = useState<Order | null>(null);
   const [posError, setPosError] = useState<string | null>(null);
@@ -108,7 +108,7 @@ export function AdminPosTab() {
       }
     } catch (err) {
       setPosError(
-        err instanceof Error ? err.message : "Could not complete POS bill."
+        err instanceof Error ? err.message :"Could not complete POS bill."
       );
     } finally {
       setSubmitting(false);
@@ -117,7 +117,7 @@ export function AdminPosTab() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <div className="lg:col-span-7 glass-surface rounded-[28px] p-5 space-y-4">
+      <div className="lg:col-span-7 glass-surface p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold text-ink">Chikhli POS</h2>
           <div className="relative">
@@ -127,7 +127,7 @@ export function AdminPosTab() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Scan SKU / Name"
-              className="w-60 rounded-full bg-field border border-line pl-9 pr-3.5 py-2 text-sm text-ink"
+              className="w-60 bg-field border border-line pl-9 pr-3.5 py-2 text-sm text-ink"
             />
           </div>
         </div>
@@ -144,7 +144,7 @@ export function AdminPosTab() {
                 type="button"
                 disabled={avail <= 0}
                 onClick={() => addSkuToPos(entry)}
-                className="glass-card rounded-2xl p-3.5 text-left flex items-center justify-between gap-2 cursor-pointer disabled:opacity-40"
+                className="glass-card p-3.5 text-left flex items-center justify-between gap-2 cursor-pointer disabled:opacity-40"
               >
                 <div className="min-w-0">
                   <div className="text-sm font-semibold text-ink truncate">
@@ -157,7 +157,7 @@ export function AdminPosTab() {
                     {formatINR(entry.pricing.effectiveUnitPricePaise)}
                   </div>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-accent text-accent-ink flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 bg-accent text-accent-ink flex items-center justify-center shrink-0">
                   <Plus className="w-4 h-4" />
                 </div>
               </button>
@@ -167,21 +167,21 @@ export function AdminPosTab() {
       </div>
 
       {/* Black POS Receipt */}
-      <div className="lg:col-span-5 glass-dark rounded-[28px] p-6 space-y-4">
+      <div className="lg:col-span-5 glass-dark p-6 space-y-4">
         <h3 className="text-base font-semibold">Counter Bill</h3>
 
         {lastPosOrder && (
-          <div className="rounded-2xl bg-white/10 p-3 text-sm flex items-center gap-2">
+          <div className="bg-white/10 p-3 text-sm flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-crimson shrink-0" />
             <span>
-              {lastPosOrder.orderNumber} ·{" "}
+              {lastPosOrder.orderNumber} ·{""}
               {formatINR(lastPosOrder.grandTotalPaise)}
             </span>
           </div>
         )}
 
         {posError && (
-          <div className="rounded-2xl bg-crimson/20 border border-crimson/40 p-3 text-xs font-medium text-white">
+          <div className="bg-crimson/20 border border-crimson/40 p-3 text-xs font-medium text-white">
             {posError}
           </div>
         )}
@@ -195,7 +195,7 @@ export function AdminPosTab() {
             posCart.map((line) => (
               <div
                 key={line.variantId}
-                className="rounded-2xl bg-white/8 p-3.5 flex items-center justify-between gap-2 text-sm"
+                className="bg-white/8 p-3.5 flex items-center justify-between gap-2 text-sm"
               >
                 <div className="min-w-0">
                   <div className="font-medium truncate">{line.title}</div>
@@ -230,14 +230,14 @@ export function AdminPosTab() {
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Name"
-            className="rounded-2xl bg-white/10 px-3.5 py-2.5 text-white placeholder:text-zinc-400"
+            className="bg-white/10 px-3.5 py-2.5 text-white placeholder:text-zinc-400"
           />
           <input
             type="tel"
             value={customerPhone}
             onChange={(e) => setCustomerPhone(e.target.value)}
             placeholder="Phone"
-            className="rounded-2xl bg-white/10 px-3.5 py-2.5 text-white font-mono placeholder:text-zinc-400"
+            className="bg-white/10 px-3.5 py-2.5 text-white font-mono placeholder:text-zinc-400"
           />
           <input
             type="number"
@@ -245,14 +245,14 @@ export function AdminPosTab() {
             value={extraDiscountRupees}
             onChange={(e) => setExtraDiscountRupees(e.target.value)}
             placeholder="Discount ₹"
-            className="rounded-2xl bg-white/10 px-3.5 py-2.5 text-white font-mono"
+            className="bg-white/10 px-3.5 py-2.5 text-white font-mono"
           />
           <select
             value={paymentMethod}
             onChange={(e) =>
-              setPaymentMethod(e.target.value as "COUNTER_UPI" | "COUNTER_CASH")
+              setPaymentMethod(e.target.value as"COUNTER_UPI" |"COUNTER_CASH")
             }
-            className="rounded-2xl bg-zinc-900 px-3.5 py-2.5 text-white"
+            className="bg-zinc-900 px-3.5 py-2.5 text-white"
           >
             <option value="COUNTER_UPI">UPI</option>
             <option value="COUNTER_CASH">Cash</option>
@@ -270,9 +270,9 @@ export function AdminPosTab() {
           type="button"
           disabled={posCart.length === 0 || submitting}
           onClick={handleCompletePos}
-          className="btn-crimson w-full py-3.5 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-40"
+          className="btn-crimson w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-40"
         >
-          {submitting ? "Syncing Chikhli Stock..." : "Charge & Sync Stock"}
+          {submitting ?"Syncing Chikhli Stock..." :"Charge & Sync Stock"}
         </button>
       </div>
     </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RefreshCw, Search, Store, Truck } from "lucide-react";
 import { useMSquare } from "@/context/msquare-store";
-import { CATEGORIES } from "@/lib/seed-data";
+import { CATEGORIES } from "@/lib/catalog-constants";
 import { CategorySlug, Product } from "@/lib/types";
 import { formatINR, resolveVariantPrice } from "@/lib/pricing-engine";
 import { ProductCard } from "@/components/catalog/product-card";
@@ -48,11 +48,11 @@ export default function HomePage() {
   }, [offerFilter, priceSchedules, products, searchQuery, selectedCategory]);
 
   return (
-    <div className="space-y-14 pb-10">
+    <div className="space-y-12 pb-10">
       {/* Dynamic Offer Poster Slider */}
       <HeroPosterSlider />
 
-      {/* Minimal Category Squircle Strip */}
+      {/* Minimal Square Category Strip */}
       <section className="px-3 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex items-center justify-between">
@@ -78,22 +78,22 @@ export default function HomePage() {
                     setSelectedCategory(active ? "all" : cat.slug);
                     document
                       .getElementById("catalog")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                      ?.scrollIntoView({ behavior: "auto" });
                   }}
-                  className={`glass-card rounded-[22px] p-1.5 text-center group cursor-pointer ${
-                    active ? "ring-2 ring-crimson border-crimson" : ""
+                  className={`glass-card p-1.5 text-center group cursor-pointer ${
+                    active ? "border-crimson ring-1 ring-crimson" : ""
                   }`}
                 >
-                  <div className="aspect-square relative rounded-[16px] overflow-hidden bg-field">
+                  <div className="aspect-square relative overflow-hidden bg-field">
                     <Image
                       src={cat.image}
                       alt={cat.shortLabel}
                       fill
                       sizes="(max-width: 640px) 33vw, 16vw"
-                      className="object-cover msq-photo-soft group-hover:scale-[1.04]"
+                      className="object-cover msq-photo-soft"
                     />
                   </div>
-                  <div className="py-2.5 text-sm font-medium text-ink">
+                  <div className="py-2 text-sm font-medium text-ink">
                     {cat.shortLabel}
                   </div>
                 </button>
@@ -105,13 +105,13 @@ export default function HomePage() {
 
       {/* Simple Filter Bar + Clean Product Grid */}
       <section id="catalog" className="px-3 sm:px-6 scroll-mt-24">
-        <div className="max-w-7xl mx-auto space-y-6">
-          <div className="glass-surface rounded-3xl p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto space-y-5">
+          <div className="glass-surface p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
+                className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                   selectedCategory === "all"
                     ? "bg-accent text-accent-ink font-semibold"
                     : "bg-field text-ink-soft hover:text-ink"
@@ -124,7 +124,7 @@ export default function HomePage() {
                   key={cat.slug}
                   type="button"
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
+                  className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
                     selectedCategory === cat.slug
                       ? "bg-accent text-accent-ink font-semibold"
                       : "bg-field text-ink-soft hover:text-ink"
@@ -137,13 +137,13 @@ export default function HomePage() {
 
             <div className="flex items-center gap-2">
               <div className="relative flex-1 sm:flex-initial">
-                <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search"
-                  className="w-full sm:w-48 rounded-full bg-field border border-line pl-9 pr-3.5 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink"
+                  className="w-full sm:w-48 bg-field border border-line pl-9 pr-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink"
                 />
               </div>
 
@@ -152,7 +152,7 @@ export default function HomePage() {
                 onClick={() =>
                   setOfferFilter((f) => (f === "all" ? "premium" : "all"))
                 }
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                   offerFilter === "premium"
                     ? "bg-crimson text-crimson-ink"
                     : "bg-field text-ink-soft hover:text-ink"
@@ -164,7 +164,7 @@ export default function HomePage() {
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="glass-surface rounded-3xl p-10 text-center space-y-3">
+            <div className="glass-surface p-10 text-center space-y-3">
               <p className="text-sm text-ink-soft">No matching items.</p>
               <button
                 type="button"
@@ -173,18 +173,17 @@ export default function HomePage() {
                   setOfferFilter("all");
                   setSearchQuery("");
                 }}
-                className="btn-glass px-4 py-2 rounded-full text-xs cursor-pointer"
+                className="btn-glass px-4 py-2 text-xs cursor-pointer"
               >
                 Reset
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {filteredProducts.map((product, index) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
-                  index={index}
                   onQuickView={setQuickViewProduct}
                 />
               ))}
@@ -193,12 +192,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Simple Black / White / Red iOS Service Cards */}
+      {/* Simple Black / White / Red Service Cards */}
       <section className="px-3 sm:px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Black Card */}
-          <div className="glass-dark rounded-[28px] p-6 space-y-2.5">
-            <div className="w-10 h-10 rounded-full bg-white text-[#121316] flex items-center justify-center">
+          <div className="glass-dark p-6 space-y-2.5">
+            <div className="w-10 h-10 bg-white text-[#111215] flex items-center justify-center">
               <Store className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-semibold">Chikhli Pickup · ₹0</h3>
@@ -207,9 +205,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* White Card */}
-          <div className="glass-surface rounded-[28px] p-6 space-y-2.5">
-            <div className="w-10 h-10 rounded-full bg-accent text-accent-ink flex items-center justify-center">
+          <div className="glass-surface p-6 space-y-2.5">
+            <div className="w-10 h-10 bg-accent text-accent-ink flex items-center justify-center">
               <Truck className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-semibold text-ink">
@@ -227,12 +224,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* White Card with Crimson Accent */}
           <Link
             href="/orders"
-            className="glass-surface rounded-[28px] p-6 space-y-2.5 hover:border-crimson/40 transition-colors"
+            className="glass-surface p-6 space-y-2.5 hover:border-crimson transition-colors"
           >
-            <div className="w-10 h-10 rounded-full bg-crimson text-crimson-ink flex items-center justify-center">
+            <div className="w-10 h-10 bg-crimson text-crimson-ink flex items-center justify-center">
               <RefreshCw className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-semibold text-ink">

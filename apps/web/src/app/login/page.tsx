@@ -188,16 +188,16 @@ function CustomerLoginInner() {
   if (customerSession) {
     return (
       <div className="max-w-md mx-auto px-4 py-16 w-full">
-        <div className="glass-surface rounded-[32px] p-8 text-center space-y-4">
+        <div className="glass-surface p-8 text-center space-y-4">
           {customerSession.image ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
               src={customerSession.image}
               alt={customerSession.name}
-              className="w-16 h-16 mx-auto rounded-full object-cover border border-line-strong"
+              className="w-16 h-16 mx-auto object-cover border border-line-strong"
             />
           ) : (
-            <div className="w-12 h-12 mx-auto rounded-full bg-dark-card text-white flex items-center justify-center">
+            <div className="w-12 h-12 mx-auto bg-dark-card text-white flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6" />
             </div>
           )}
@@ -220,20 +220,20 @@ function CustomerLoginInner() {
             <button
               type="button"
               onClick={() => router.replace("/orders")}
-              className="btn-monochrome px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+              className="btn-monochrome px-5 py-2.5 text-sm font-semibold cursor-pointer"
             >
               My Orders
             </button>
             <Link
               href="/shop/men"
-              className="btn-glass px-5 py-2.5 rounded-full text-sm font-medium"
+              className="btn-glass px-5 py-2.5 text-sm font-medium"
             >
               Shop Men
             </Link>
             <button
               type="button"
               onClick={logoutCustomer}
-              className="btn-glass px-5 py-2.5 rounded-full text-sm font-medium text-crimson cursor-pointer"
+              className="btn-glass px-5 py-2.5 text-sm font-medium text-crimson cursor-pointer"
             >
               Sign Out
             </button>
@@ -245,9 +245,9 @@ function CustomerLoginInner() {
 
   return (
     <div className="min-h-[78vh] flex items-center justify-center px-4 py-10 w-full">
-      <div className="w-full max-w-md glass-surface rounded-[32px] p-6 sm:p-8 space-y-5">
+      <div className="w-full max-w-md glass-surface p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-full bg-dark-card text-white flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 bg-dark-card text-white flex items-center justify-center shrink-0">
             <User className="w-5 h-5" />
           </div>
           <div>
@@ -265,14 +265,14 @@ function CustomerLoginInner() {
           type="button"
           disabled={loading}
           onClick={handleGoogleSignIn}
-          className="w-full rounded-full bg-white text-[#121316] border border-line-strong hover:opacity-95 py-3 px-4 text-sm font-semibold flex items-center justify-center gap-2.5 shadow-sm cursor-pointer transition-all disabled:opacity-50"
+          className="w-full bg-white text-[#111215] border border-line-strong hover:bg-zinc-50 py-3 px-4 text-sm font-semibold flex items-center justify-center gap-2.5 cursor-pointer transition-colors disabled:opacity-50"
         >
           <GoogleGlyph />
           <span>Continue with Google</span>
         </button>
 
         {googleSetupNote && (
-          <div className="rounded-2xl bg-dark-card text-white p-4 space-y-1.5 text-xs">
+          <div className="bg-dark-card text-white p-4 space-y-1.5 text-xs">
             <div className="font-semibold text-crimson">
               Google OAuth Keys Required on Server
             </div>
@@ -282,7 +282,7 @@ function CustomerLoginInner() {
               <code className="font-mono text-white">GOOGLE_CLIENT_SECRET</code>{" "}
               in Vercel and register callback URI:
             </p>
-            <div className="rounded-xl bg-white/10 p-2 font-mono break-all text-[11px] text-white">
+            <div className="bg-white/10 p-2 font-mono break-all text-[11px] text-white">
               https://m-square-gilt.vercel.app/api/customer-auth/callback/google
             </div>
           </div>
@@ -295,14 +295,14 @@ function CustomerLoginInner() {
         </div>
 
         {/* Mode Switcher */}
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-field border border-line text-xs font-semibold">
+        <div className="grid grid-cols-3 gap-1 p-1 bg-field border border-line text-xs font-semibold">
           <button
             type="button"
             onClick={() => {
               setMode("mobile");
               setError(null);
             }}
-            className={`py-2 rounded-full cursor-pointer transition-colors ${
+            className={`py-2 cursor-pointer transition-colors ${
               mode === "mobile"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
@@ -316,7 +316,7 @@ function CustomerLoginInner() {
               setMode("email-signin");
               setError(null);
             }}
-            className={`py-2 rounded-full cursor-pointer transition-colors ${
+            className={`py-2 cursor-pointer transition-colors ${
               mode === "email-signin"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
@@ -330,7 +330,7 @@ function CustomerLoginInner() {
               setMode("email-signup");
               setError(null);
             }}
-            className={`py-2 rounded-full cursor-pointer transition-colors ${
+            className={`py-2 cursor-pointer transition-colors ${
               mode === "email-signup"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
@@ -341,7 +341,7 @@ function CustomerLoginInner() {
         </div>
 
         {error && (
-          <div className="rounded-2xl bg-crimson/15 border border-crimson/35 px-4 py-2.5 text-sm text-crimson">
+          <div className="bg-crimson/15 border border-crimson/35 px-4 py-2.5 text-sm text-crimson">
             {error}
           </div>
         )}
@@ -359,7 +359,7 @@ function CustomerLoginInner() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-2xl bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
                 />
               </div>
 
@@ -375,7 +375,7 @@ function CustomerLoginInner() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="w-full rounded-2xl bg-field border border-line pl-11 pr-4 py-3 text-sm font-mono text-ink focus:outline-none focus:border-ink"
+                    className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm font-mono text-ink focus:outline-none focus:border-ink"
                   />
                 </div>
               </div>
@@ -383,7 +383,7 @@ function CustomerLoginInner() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-crimson w-full py-3.5 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-50"
+                className="btn-crimson w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
               >
                 {loading ? "Sending OTP..." : "Send 6-Digit OTP"}
               </button>
@@ -391,14 +391,14 @@ function CustomerLoginInner() {
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-3.5">
               {deliveryMode === "SMS" && (
-                <div className="rounded-2xl bg-dark-card text-white px-4 py-3 text-sm">
+                <div className="bg-dark-card text-white px-4 py-3 text-sm">
                   6-digit OTP sent via SMS to +91{" "}
                   {phone.replace(/\D/g, "").slice(-10)}.
                 </div>
               )}
 
               {demoOtpHint && (
-                <div className="rounded-2xl bg-dark-card text-white px-4 py-3 text-sm flex items-center justify-between">
+                <div className="bg-dark-card text-white px-4 py-3 text-sm flex items-center justify-between">
                   <span>Preview OTP (No SMS Key)</span>
                   <span className="font-mono font-bold tracking-widest">
                     {demoOtpHint}
@@ -417,14 +417,14 @@ function CustomerLoginInner() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="6-digit OTP"
-                  className="w-full rounded-2xl bg-field border border-line px-4 py-3 text-center text-lg font-mono tracking-[0.35em] text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line px-4 py-3 text-center text-lg font-mono tracking-[0.35em] text-ink focus:outline-none focus:border-ink"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-crimson w-full py-3.5 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-50"
+                className="btn-crimson w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
               >
                 {loading ? "Verifying..." : "Verify & Continue"}
               </button>
@@ -453,7 +453,7 @@ function CustomerLoginInner() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-2xl bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
                 />
               </div>
             </div>
@@ -471,7 +471,7 @@ function CustomerLoginInner() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  className="w-full rounded-2xl bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
                 />
               </div>
             </div>
@@ -479,7 +479,7 @@ function CustomerLoginInner() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-crimson w-full py-3.5 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-50"
+              className="btn-crimson w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {loading ? "Signing In..." : "Sign In with Email"}
             </button>
@@ -498,7 +498,7 @@ function CustomerLoginInner() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
-                className="w-full rounded-2xl bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                className="w-full bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
               />
             </div>
 
@@ -514,7 +514,7 @@ function CustomerLoginInner() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-2xl bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
                 />
               </div>
             </div>
@@ -532,7 +532,7 @@ function CustomerLoginInner() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full rounded-2xl bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
                 />
               </div>
             </div>
@@ -540,7 +540,7 @@ function CustomerLoginInner() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-crimson w-full py-3.5 rounded-full text-sm font-semibold cursor-pointer disabled:opacity-50"
+              className="btn-crimson w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>

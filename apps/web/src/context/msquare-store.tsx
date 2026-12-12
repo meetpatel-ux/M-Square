@@ -8,7 +8,6 @@ import React, {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -30,28 +29,27 @@ import {
   PriceSchedule,
   Product,
 } from "@/lib/types";
-import {
-  INITIAL_AUDIENCES,
-  INITIAL_COUPONS,
-  INITIAL_DELIVERY_SLABS,
-  INITIAL_EXCHANGES,
-  INITIAL_HERO_POSTERS,
-  INITIAL_MOVEMENTS,
-  INITIAL_ORDERS,
-  INITIAL_POSTER_SLIDER_CONFIG,
-  INITIAL_PRICE_SCHEDULES,
-  INITIAL_PRODUCTS,
-  NAVSARI_VALSAD_LOCATIONS,
-} from "@/lib/seed-data";
+import { NAVSARI_VALSAD_LOCATIONS } from "@/lib/catalog-constants";
 import {
   calculateCartQuote,
   CartSummaryQuote,
   FREE_DELIVERY_THRESHOLD_PAISE,
 } from "@/lib/pricing-engine";
+import type {
+  AdminScopedOps,
+  PublicStoreSnapshot,
+} from "@/lib/store-repository";
 
-const STORAGE_KEY = "msquare_platform_state_v2";
+interface CustomerSessionView {
+  name: string;
+  phone: string;
+  email?: string | null;
+  image?: string | null;
+  defaultLocationId?: string | null;
+  defaultAddress?: string | null;
+}
 
-interface PersistedState {
+interface StoreState {
   audiences: AudienceConfig[];
   products: Product[];
   priceSchedules: PriceSchedule[];
@@ -61,43 +59,14 @@ interface PersistedState {
   orders: Order[];
   exchanges: ExchangeRequest[];
   movements: InventoryMovement[];
-  cartItems: CartItem[];
-  fulfillmentMode: FulfillmentMode;
-  selectedLocationId: string;
-  appliedCouponCode: string | null;
-  theme: "charcoal" | "pearl";
   heroPosters: HeroPoster[];
   posterSliderConfig: PosterSliderConfig;
 }
 
-const DEFAULT_PERSISTED_STATE: PersistedState = {
-  audiences: INITIAL_AUDIENCES,
-  products: INITIAL_PRODUCTS,
-  priceSchedules: INITIAL_PRICE_SCHEDULES,
-  coupons: INITIAL_COUPONS,
-  deliverySlabs: INITIAL_DELIVERY_SLABS,
-  freeAbovePaise: FREE_DELIVERY_THRESHOLD_PAISE,
-  orders: INITIAL_ORDERS,
-  exchanges: INITIAL_EXCHANGES,
-  movements: INITIAL_MOVEMENTS,
-  cartItems: [
-    {
-      variantId: "var-baggy-onyx-32",
-      productId: "prod-baggy-onyx",
-      quantity: 1,
-    },
-    {
-      variantId: "var-tee-m",
-      productId: "prod-tee-optic",
-      quantity: 1,
-    },
-  ],
-  fulfillmentMode: "LOCAL_DELIVERY",
-  selectedLocationId: NAVSARI_VALSAD_LOCATIONS[0].id,
-  appliedCouponCode: null,
-  theme: "pearl",
-  heroPosters: INITIAL_HERO_POSTERS,
-  posterSliderConfig: INITIAL_POSTER_SLIDER_CONFIG,
+const DEFAULT_SLIDER_CONFIG: PosterSliderConfig = {
+  autoPlay: true,
+  intervalSeconds: 6,
+  transitionStyle: "smooth-fade",
 };
 
 interface MSquareContextValue {
@@ -123,14 +92,7 @@ interface MSquareContextValue {
   confirmAddModal: { productId: string; variantId: string } | null;
   openConfirmAdd: (productId: string, variantId: string) => void;
   closeConfirmAdd: () => void;
-  customerSession: {
-    name: string;
-    phone: string;
-    email?: string | null;
-    image?: string | null;
-    defaultLocationId?: string | null;
-    defaultAddress?: string | null;
-  } | null;
+  customerSession: CustomerSessionView | null;
   googleAuthEnabled: boolean;
   refreshAuthSessions: () => Promise<void>;
   logoutCustomer: () => Promise<void>;
@@ -145,7 +107,7 @@ interface MSquareContextValue {
   applyCoupon: (code: string | null) => void;
   quote: CartSummaryQuote;
 
-  // Cart Actions
+  // Cart Actions (session-only in memory, zero localStorage)
   addToCart: (
     productId: string,
     variantId: string,
@@ -156,7 +118,7 @@ interface MSquareContextValue {
   removeFromCart: (variantId: string) => void;
   clearCart: () => void;
 
-  // Checkout & Exchanges
+  // Checkout & Exchanges (persisted to central PostgreSQL)
   placeOnlineOrder: (payload: {
     customerName: string;
     customerPhone: string;
@@ -175,7 +137,7 @@ interface MSquareContextValue {
     notes: string;
   }) => Promise<ExchangeRequest>;
 
-  // Admin & Chikhli Warehouse Controls
+  // Admin & Chikhli Warehouse Controls (persisted to central PostgreSQL)
   updateVariantPricing: (
     productId: string,
     variantId: string,
@@ -212,9 +174,17 @@ interface MSquareContextValue {
   }) => void;
   toggleAudienceActive: (slug: AudienceSlug) => void;
   toggleScheduleActive: (scheduleId: string) => void;
-  updateDeliverySlab: (slabId: string, baseFeePaise: number, maxFeePaise: number) => void;
+  updateDeliverySlab: (
+    slabId: string,
+    baseFeePaise: number,
+    maxFeePaise: number
+  ) => void;
   updateFreeThreshold: (freeAbovePaise: number) => void;
-  updateOrderStatus: (orderId: string, status: OrderStatus, riderName?: string) => void;
+  updateOrderStatus: (
+    orderId: string,
+    status: OrderStatus,
+    riderName?: string
+  ) => void;
   verifyChikhliPickupOtp: (orderId: string, otpInput: string) => Promise<boolean>;
   recordWalkInPosSale: (payload: {
     items: { productId: string; variantId: string; quantity: number }[];
@@ -223,104 +193,91 @@ interface MSquareContextValue {
     paymentMethod: "COUNTER_CASH" | "COUNTER_UPI";
     extraWalkInDiscountPaise: number;
   }) => Promise<Order | null>;
-  updateExchangeStatus: (exchangeId: string, status: ExchangeRequest["status"]) => void;
+  updateExchangeStatus: (
+    exchangeId: string,
+    status: ExchangeRequest["status"]
+  ) => void;
   addHeroPoster: (poster: Omit<HeroPoster, "id">) => HeroPoster;
   updateHeroPoster: (posterId: string, updates: Partial<HeroPoster>) => void;
   deleteHeroPoster: (posterId: string) => void;
   moveHeroPoster: (posterId: string, direction: "up" | "down") => void;
   updatePosterSliderConfig: (updates: Partial<PosterSliderConfig>) => void;
-  resetDemoState: () => void;
 }
 
 const MSquareContext = createContext<MSquareContextValue | null>(null);
 
-let cachedRaw: string | null = null;
-let cachedSnapshot: PersistedState = DEFAULT_PERSISTED_STATE;
-const listeners = new Set<() => void>();
+export function MSquareProvider({
+  children,
+  initialSnapshot,
+  initialOps,
+  initialCustomer,
+  initialGoogleAuthEnabled = false,
+}: {
+  children: React.ReactNode;
+  initialSnapshot?: PublicStoreSnapshot | null;
+  initialOps?: AdminScopedOps | null;
+  initialCustomer?: CustomerSessionView | null;
+  initialGoogleAuthEnabled?: boolean;
+}) {
+  const [store, setStore] = useState<StoreState>(() => ({
+    audiences: initialSnapshot?.audiences ?? [],
+    products: initialSnapshot?.products ?? [],
+    priceSchedules: initialSnapshot?.priceSchedules ?? [],
+    coupons: initialSnapshot?.coupons ?? [],
+    deliverySlabs: initialSnapshot?.deliverySlabs ?? [],
+    freeAbovePaise:
+      initialSnapshot?.freeAbovePaise ?? FREE_DELIVERY_THRESHOLD_PAISE,
+    orders: initialOps?.orders ?? [],
+    exchanges: initialOps?.exchanges ?? [],
+    movements: initialOps?.movements ?? [],
+    heroPosters: initialSnapshot?.heroPosters ?? [],
+    posterSliderConfig:
+      initialSnapshot?.posterSliderConfig ?? DEFAULT_SLIDER_CONFIG,
+  }));
 
-function readSnapshot(): PersistedState {
-  if (typeof window === "undefined") return DEFAULT_PERSISTED_STATE;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === cachedRaw) return cachedSnapshot;
-    cachedRaw = raw;
-    cachedSnapshot = raw
-      ? {
-          ...DEFAULT_PERSISTED_STATE,
-          ...(JSON.parse(raw) as Partial<PersistedState>),
-        }
-      : DEFAULT_PERSISTED_STATE;
-  } catch {
-    cachedSnapshot = DEFAULT_PERSISTED_STATE;
-  }
-  return cachedSnapshot;
-}
-
-function writeSnapshot(updater: (prev: PersistedState) => PersistedState) {
-  const prev = readSnapshot();
-  const next = updater(prev);
-  try {
-    const serialized = JSON.stringify(next);
-    window.localStorage.setItem(STORAGE_KEY, serialized);
-    cachedRaw = serialized;
-    cachedSnapshot = next;
-  } catch {
-    cachedSnapshot = next;
-  }
-  listeners.forEach((cb) => cb());
-}
-
-function subscribeStore(callback: () => void) {
-  listeners.add(callback);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) callback();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(callback);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function getServerSnapshot(): PersistedState {
-  return DEFAULT_PERSISTED_STATE;
-}
-
-const noopSubscribe = () => () => {};
-
-export function MSquareProvider({ children }: { children: React.ReactNode }) {
-  const state = useSyncExternalStore(
-    subscribeStore,
-    readSnapshot,
-    getServerSnapshot
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [fulfillmentMode, setFulfillmentMode] =
+    useState<FulfillmentMode>("LOCAL_DELIVERY");
+  const [selectedLocationId, setSelectedLocationId] = useState<string>(
+    initialCustomer?.defaultLocationId || NAVSARI_VALSAD_LOCATIONS[0].id
   );
-  const hydrated = useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false
+  const [appliedCouponCode, setAppliedCouponCode] = useState<string | null>(
+    null
   );
+  const [theme, setTheme] = useState<"charcoal" | "pearl">("pearl");
   const [cartOpen, setCartOpen] = useState(false);
   const [confirmAddModal, setConfirmAddModal] = useState<{
     productId: string;
     variantId: string;
   } | null>(null);
-  const [customerSession, setCustomerSession] = useState<{
-    name: string;
-    phone: string;
-    email?: string | null;
-    image?: string | null;
-    defaultLocationId?: string | null;
-    defaultAddress?: string | null;
-  } | null>(null);
-  const [googleAuthEnabled, setGoogleAuthEnabled] = useState(false);
-  const [razorpayEnabled, setRazorpayEnabled] = useState(false);
+  const [customerSession, setCustomerSession] =
+    useState<CustomerSessionView | null>(initialCustomer ?? null);
+  const [googleAuthEnabled, setGoogleAuthEnabled] = useState(
+    initialGoogleAuthEnabled
+  );
+  const [razorpayEnabled, setRazorpayEnabled] = useState(
+    initialSnapshot?.razorpayEnabled ?? false
+  );
 
   const router = useRouter();
   const pathname = usePathname() || "/";
   const navHistoryRef = useRef<string[]>(["/"]);
   const stepBackHandlerRef = useRef<(() => boolean) | null>(null);
-  const posterPatchTimersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
-  const pendingPosterPatchesRef = useRef<Map<string, Partial<HeroPoster>>>(new Map());
+  const posterPatchTimersRef = useRef<
+    Map<string, ReturnType<typeof setTimeout>>
+  >(new Map());
+  const pendingPosterPatchesRef = useRef<Map<string, Partial<HeroPoster>>>(
+    new Map()
+  );
+
+  useEffect(() => {
+    // Purge any legacy localStorage dummy cache from previous versions
+    try {
+      window.localStorage.removeItem("msquare_platform_state_v2");
+    } catch {
+      // ignore storage access issues
+    }
+  }, []);
 
   useEffect(() => {
     const stack = navHistoryRef.current;
@@ -329,6 +286,14 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       if (stack.length > 20) stack.shift();
     }
   }, [pathname]);
+
+  useEffect(() => {
+    if (theme === "charcoal") {
+      document.documentElement.setAttribute("data-theme", "charcoal");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  }, [theme]);
 
   const applyBootstrapPayload = useCallback(
     (data: {
@@ -341,13 +306,9 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       razorpayEnabled?: boolean;
       heroPosters?: HeroPoster[];
       posterSliderConfig?: PosterSliderConfig;
-      ops?: {
-        orders?: Order[];
-        exchanges?: ExchangeRequest[];
-        movements?: InventoryMovement[];
-      } | null;
+      ops?: AdminScopedOps | null;
     }) => {
-      writeSnapshot((prev) => ({
+      setStore((prev) => ({
         ...prev,
         ...(data.audiences && { audiences: data.audiences }),
         ...(data.products && { products: data.products }),
@@ -357,14 +318,15 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         ...(typeof data.freeAbovePaise === "number" && {
           freeAbovePaise: data.freeAbovePaise,
         }),
-        ...(data.heroPosters &&
-          data.heroPosters.length > 0 && { heroPosters: data.heroPosters }),
+        ...(data.heroPosters && { heroPosters: data.heroPosters }),
         ...(data.posterSliderConfig && {
           posterSliderConfig: data.posterSliderConfig,
         }),
-        ...(data.ops?.orders && { orders: data.ops.orders }),
-        ...(data.ops?.exchanges && { exchanges: data.ops.exchanges }),
-        ...(data.ops?.movements && { movements: data.ops.movements }),
+        ...(data.ops !== undefined && {
+          orders: data.ops?.orders ?? [],
+          exchanges: data.ops?.exchanges ?? [],
+          movements: data.ops?.movements ?? [],
+        }),
       }));
       if (typeof data.razorpayEnabled === "boolean") {
         setRazorpayEnabled(data.razorpayEnabled);
@@ -391,14 +353,7 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch("/api/auth/me", { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as {
-          customer?: {
-            name: string;
-            phone: string;
-            email?: string | null;
-            image?: string | null;
-            defaultLocationId?: string | null;
-            defaultAddress?: string | null;
-          } | null;
+          customer?: CustomerSessionView | null;
           googleEnabled?: boolean;
         };
         setCustomerSession(data.customer ?? null);
@@ -412,35 +367,10 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
     }
   }, [syncFromServer]);
 
+  // Keep client state fresh if initialSnapshot was missing or navigating into /admin
   useEffect(() => {
+    if (initialSnapshot && !pathname.startsWith("/admin")) return;
     let active = true;
-    fetch("/api/auth/me", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then(
-        (
-          data: {
-            customer?: {
-              name: string;
-              phone: string;
-              email?: string | null;
-              image?: string | null;
-              defaultLocationId?: string | null;
-              defaultAddress?: string | null;
-            } | null;
-            googleEnabled?: boolean;
-          } | null
-        ) => {
-          if (!active || !data) return;
-          if (data.customer) {
-            setCustomerSession(data.customer);
-          }
-          if (typeof data.googleEnabled === "boolean") {
-            setGoogleAuthEnabled(data.googleEnabled);
-          }
-        }
-      )
-      .catch(() => {});
-
     fetch("/api/store/bootstrap", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -449,16 +379,16 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         }
       })
       .catch(() => {});
-
     return () => {
       active = false;
     };
-  }, [applyBootstrapPayload]);
+  }, [applyBootstrapPayload, initialSnapshot, pathname]);
 
   const logoutCustomer = useCallback(async () => {
     await fetch("/api/auth/customer/logout", { method: "POST" });
     setCustomerSession(null);
-  }, []);
+    await syncFromServer();
+  }, [syncFromServer]);
 
   const openConfirmAdd = useCallback((productId: string, variantId: string) => {
     setConfirmAddModal({ productId, variantId });
@@ -497,157 +427,97 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
     [router]
   );
 
-  useEffect(() => {
-    if (state.theme === "charcoal") {
-      document.documentElement.setAttribute("data-theme", "charcoal");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-  }, [state.theme]);
-
-  const persist = useCallback(
-    (updater: (prev: PersistedState) => PersistedState) => {
-      writeSnapshot(updater);
-    },
-    []
-  );
-
   const toggleTheme = useCallback(() => {
-    persist((prev) => ({
-      ...prev,
-      theme: prev.theme === "charcoal" ? "pearl" : "charcoal",
-    }));
-  }, [persist]);
+    setTheme((prev) => (prev === "charcoal" ? "pearl" : "charcoal"));
+  }, []);
 
   const selectedLocation = useMemo(
     () =>
-      NAVSARI_VALSAD_LOCATIONS.find((l) => l.id === state.selectedLocationId) ??
+      NAVSARI_VALSAD_LOCATIONS.find((l) => l.id === selectedLocationId) ??
       NAVSARI_VALSAD_LOCATIONS[0],
-    [state.selectedLocationId]
+    [selectedLocationId]
   );
 
   const quote = useMemo(
     () =>
       calculateCartQuote({
-        cartItems: state.cartItems,
-        products: state.products,
-        schedules: state.priceSchedules,
-        couponCode: state.appliedCouponCode,
-        coupons: state.coupons,
-        fulfillmentMode: state.fulfillmentMode,
+        cartItems,
+        products: store.products,
+        schedules: store.priceSchedules,
+        couponCode: appliedCouponCode,
+        coupons: store.coupons,
+        fulfillmentMode,
         distanceKm: selectedLocation.distanceKm,
-        slabs: state.deliverySlabs,
-        freeAbovePaise: state.freeAbovePaise,
+        slabs: store.deliverySlabs,
+        freeAbovePaise: store.freeAbovePaise,
       }),
     [
-      state.cartItems,
-      state.products,
-      state.priceSchedules,
-      state.appliedCouponCode,
-      state.coupons,
-      state.fulfillmentMode,
+      cartItems,
+      store.products,
+      store.priceSchedules,
+      appliedCouponCode,
+      store.coupons,
+      fulfillmentMode,
       selectedLocation.distanceKm,
-      state.deliverySlabs,
-      state.freeAbovePaise,
+      store.deliverySlabs,
+      store.freeAbovePaise,
     ]
   );
 
   const cartCount = useMemo(
-    () => state.cartItems.reduce((sum, i) => sum + i.quantity, 0),
-    [state.cartItems]
+    () => cartItems.reduce((sum, i) => sum + i.quantity, 0),
+    [cartItems]
   );
 
-  const setFulfillmentMode = useCallback(
-    (mode: FulfillmentMode) =>
-      persist((prev) => ({ ...prev, fulfillmentMode: mode })),
-    [persist]
-  );
-
-  const setSelectedLocationId = useCallback(
-    (id: string) => persist((prev) => ({ ...prev, selectedLocationId: id })),
-    [persist]
-  );
-
-  const applyCoupon = useCallback(
-    (code: string | null) =>
-      persist((prev) => ({ ...prev, appliedCouponCode: code })),
-    [persist]
-  );
+  const applyCoupon = useCallback((code: string | null) => {
+    setAppliedCouponCode(code);
+  }, []);
 
   const addToCart = useCallback(
     (productId: string, variantId: string, qty = 1, openBag = false) => {
-      persist((prev) => {
-        const existing = prev.cartItems.find((i) => i.variantId === variantId);
-        const nextItems = existing
-          ? prev.cartItems.map((i) =>
-              i.variantId === variantId
-                ? { ...i, quantity: i.quantity + qty }
-                : i
-            )
-          : [...prev.cartItems, { productId, variantId, quantity: qty }];
-        return { ...prev, cartItems: nextItems };
+      setCartItems((prev) => {
+        const existing = prev.find((i) => i.variantId === variantId);
+        if (existing) {
+          return prev.map((i) =>
+            i.variantId === variantId ? { ...i, quantity: i.quantity + qty } : i
+          );
+        }
+        return [...prev, { productId, variantId, quantity: qty }];
       });
       if (openBag) setCartOpen(true);
     },
-    [persist]
+    []
   );
 
-  const updateCartQty = useCallback(
-    (variantId: string, qty: number) => {
-      persist((prev) => ({
-        ...prev,
-        cartItems:
-          qty <= 0
-            ? prev.cartItems.filter((i) => i.variantId !== variantId)
-            : prev.cartItems.map((i) =>
-                i.variantId === variantId ? { ...i, quantity: qty } : i
-              ),
-      }));
-    },
-    [persist]
-  );
+  const updateCartQty = useCallback((variantId: string, qty: number) => {
+    setCartItems((prev) =>
+      qty <= 0
+        ? prev.filter((i) => i.variantId !== variantId)
+        : prev.map((i) => (i.variantId === variantId ? { ...i, quantity: qty } : i))
+    );
+  }, []);
 
-  const removeFromCart = useCallback(
-    (variantId: string) => {
-      persist((prev) => ({
-        ...prev,
-        cartItems: prev.cartItems.filter((i) => i.variantId !== variantId),
-      }));
-    },
-    [persist]
-  );
+  const removeFromCart = useCallback((variantId: string) => {
+    setCartItems((prev) => prev.filter((i) => i.variantId !== variantId));
+  }, []);
 
   const clearCart = useCallback(() => {
-    persist((prev) => ({ ...prev, cartItems: [], appliedCouponCode: null }));
-  }, [persist]);
+    setCartItems([]);
+    setAppliedCouponCode(null);
+  }, []);
 
   const finalizeConfirmedOrder = useCallback(
     (createdOrder: Order) => {
-      persist((prev) => {
+      setStore((prev) => {
         const qtyByVariant = new Map<string, number>();
-        for (const item of prev.cartItems) {
-          qtyByVariant.set(
-            item.variantId,
-            (qtyByVariant.get(item.variantId) ?? 0) + item.quantity
-          );
+        for (const item of createdOrder.items) {
+          if (item.variantId) {
+            qtyByVariant.set(
+              item.variantId,
+              (qtyByVariant.get(item.variantId) ?? 0) + item.quantity
+            );
+          }
         }
-
-        const newMovements: InventoryMovement[] = createdOrder.items.map(
-          (l, i) => ({
-            id: `mov-${Date.now()}-${i}`,
-            sku: l.sku,
-            productTitle: l.productTitle,
-            delta: -l.quantity,
-            reason: "ONLINE_ORDER",
-            note: `${createdOrder.orderNumber} (${
-              createdOrder.fulfillmentMode === "WAREHOUSE_PICKUP"
-                ? "Chikhli Pickup"
-                : "Local Delivery"
-            })`,
-            createdAt: new Date().toISOString(),
-          })
-        );
-
         return {
           ...prev,
           products: prev.products.map((p) => ({
@@ -659,13 +529,13 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
             }),
           })),
           orders: [createdOrder, ...prev.orders],
-          movements: [...newMovements, ...prev.movements],
-          cartItems: [],
-          appliedCouponCode: null,
         };
       });
+      setCartItems([]);
+      setAppliedCouponCode(null);
+      syncFromServer();
     },
-    [persist]
+    [syncFromServer]
   );
 
   const placeOnlineOrder = useCallback(
@@ -680,10 +550,10 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...payload,
-          fulfillmentMode: state.fulfillmentMode,
+          fulfillmentMode,
           locationId: selectedLocation.id,
-          couponCode: state.appliedCouponCode,
-          cartItems: state.cartItems,
+          couponCode: appliedCouponCode,
+          cartItems,
         }),
       });
 
@@ -701,11 +571,11 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       return data.order;
     },
     [
+      appliedCouponCode,
+      cartItems,
       finalizeConfirmedOrder,
+      fulfillmentMode,
       selectedLocation.id,
-      state.appliedCouponCode,
-      state.cartItems,
-      state.fulfillmentMode,
     ]
   );
 
@@ -737,13 +607,13 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       }
 
       const createdExchange = data.exchange;
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         exchanges: [createdExchange, ...prev.exchanges],
       }));
       return createdExchange;
     },
-    [persist]
+    []
   );
 
   const updateVariantPricing = useCallback(
@@ -757,7 +627,7 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         isPremiumDiscount: boolean;
       }
     ) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         products: prev.products.map((p) =>
           p.id !== productId
@@ -779,52 +649,50 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           variantId,
           ...updates,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const adjustVariantStock = useCallback(
-    (productId: string, variantId: string, newStockOnHand: number, note?: string) => {
-      persist((prev) => {
-        const targetProduct = prev.products.find((p) => p.id === productId);
-        const targetVariant = targetProduct?.variants.find((v) => v.id === variantId);
-        if (!targetProduct || !targetVariant) return prev;
-        const delta = newStockOnHand - targetVariant.stockOnHand;
-        const movement: InventoryMovement = {
-          id: `mov-${Date.now()}`,
-          sku: targetVariant.sku,
-          productTitle: targetProduct.title,
-          delta,
-          reason: delta >= 0 ? "RESTOCK" : "MANUAL_ADJUST",
-          note: note ?? "Admin stock sync at Chikhli HQ",
-          createdAt: new Date().toISOString(),
-        };
-        return {
-          ...prev,
-          products: prev.products.map((p) =>
-            p.id !== productId
-              ? p
-              : {
-                  ...p,
-                  variants: p.variants.map((v) =>
-                    v.id !== variantId
-                      ? v
-                      : { ...v, stockOnHand: Math.max(0, newStockOnHand) }
-                  ),
-                }
-          ),
-          movements: [movement, ...prev.movements],
-        };
-      });
+    (
+      productId: string,
+      variantId: string,
+      newStockOnHand: number,
+      note?: string
+    ) => {
+      setStore((prev) => ({
+        ...prev,
+        products: prev.products.map((p) =>
+          p.id !== productId
+            ? p
+            : {
+                ...p,
+                variants: p.variants.map((v) =>
+                  v.id !== variantId
+                    ? v
+                    : { ...v, stockOnHand: Math.max(0, newStockOnHand) }
+                ),
+              }
+        ),
+      }));
 
       fetch(`/api/admin/variants/${encodeURIComponent(variantId)}/stock`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ newStockOnHand, note }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (res.ok) return syncFromServer();
+          return syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const addNewProduct = useCallback(
@@ -846,105 +714,49 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       stockOnHand: number;
       images?: string[];
     }) => {
-      const imageMap: Record<CategorySlug, string> = {
-        "baggy-pants": "/images/baggy-pants.jpg",
-        hoodies: "/images/hoodie.jpg",
-        "t-shirts": "/images/oversized-tee.jpg",
-        shirts: "/images/shirt.jpg",
-        "track-pants": "/images/track-pants.jpg",
-        socks: "/images/socks.jpg",
-      };
-      const uploadedGallery =
-        payload.images && payload.images.length > 0
-          ? payload.images.slice(0, 4)
-          : [imageMap[payload.category]];
-      const idSuffix = Date.now().toString(36).slice(-6);
-      const productId = `prod-${idSuffix}`;
-      const variantId = `var-${idSuffix}`;
-      const sku = `MSQ-NEW-${idSuffix.toUpperCase()}`;
-      const slug = `${payload.title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")}-${idSuffix}`;
-
-      const newProduct: Product = {
-        id: productId,
-        slug,
-        title: payload.title,
-        subtitle: payload.subtitle,
-        category: payload.category,
-        audiences: ["men"],
-        fabric: payload.fabric,
-        gsmOrWeight: payload.gsmOrWeight,
-        fitType: payload.fitType,
-        description: `${payload.subtitle}. Stocked directly at M Square Chikhli HQ for pickup or 24–48h Navsari & Valsad delivery.`,
-        careInstructions: "Cold machine wash inside out.",
-        image: uploadedGallery[0],
-        gallery: uploadedGallery,
-        badge: payload.isPremiumDiscount ? "PREMIUM OFFER" : "NEW ARRIVAL",
-        featured: true,
-        sizeChart: [
-          {
-            size: payload.sizeLabel,
-            chestOrWaist: "Standard M Square Cut",
-            lengthOrInseam: "Regular",
-            fitNote: `${payload.fitType} silhouette`,
-          },
-        ],
-        variants: [
-          {
-            id: variantId,
-            sku,
-            barcode: `8904009${Date.now().toString().slice(-5)}`,
-            colorName: payload.colorName,
-            colorHex: payload.colorHex,
-            sizeLabel: payload.sizeLabel,
-            mrpPaise: payload.mrpPaise,
-            baseSellingPricePaise: payload.baseSellingPricePaise,
-            discountType: payload.discountType,
-            discountValue: payload.discountValue,
-            isPremiumDiscount: payload.isPremiumDiscount,
-            stockOnHand: payload.stockOnHand,
-            stockReserved: 0,
-          },
-        ],
-      };
-
-      persist((prev) => ({
-        ...prev,
-        products: [newProduct, ...prev.products],
-        movements: [
-          {
-            id: `mov-${Date.now()}`,
-            sku,
-            productTitle: newProduct.title,
-            delta: payload.stockOnHand,
-            reason: "RESTOCK",
-            note: "Initial stock added from Admin Dashboard",
-            createdAt: new Date().toISOString(),
-          },
-          ...prev.movements,
-        ],
-      }));
-
       fetch("/api/admin/products", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          id: productId,
-          slug,
-          variantId,
-          sku,
           ...payload,
-          images: uploadedGallery,
+          images:
+            payload.images && payload.images.length > 0
+              ? payload.images.slice(0, 4)
+              : undefined,
         }),
-      }).catch(() => {});
+      })
+        .then(async (res) => {
+          if (!res.ok) {
+            await syncFromServer();
+            return;
+          }
+          const data = (await res.json()) as {
+            ok?: boolean;
+            product?: Product;
+            movement?: InventoryMovement;
+          };
+          if (data.ok && data.product) {
+            const createdProduct = data.product;
+            const createdMovement = data.movement;
+            setStore((prev) => ({
+              ...prev,
+              products: [createdProduct, ...prev.products],
+              movements: createdMovement
+                ? [createdMovement, ...prev.movements]
+                : prev.movements,
+            }));
+          } else {
+            await syncFromServer();
+          }
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const toggleAudienceActive = useCallback(
     (slug: AudienceSlug) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         audiences: prev.audiences.map((a) =>
           a.slug === slug ? { ...a, isActive: !a.isActive } : a
@@ -955,14 +767,18 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ slug }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const toggleScheduleActive = useCallback(
     (scheduleId: string) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         priceSchedules: prev.priceSchedules.map((s) =>
           s.id === scheduleId ? { ...s, isActive: !s.isActive } : s
@@ -976,14 +792,18 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           action: "TOGGLE_SCHEDULE",
           scheduleId,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const updateDeliverySlab = useCallback(
     (slabId: string, baseFeePaise: number, maxFeePaise: number) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         deliverySlabs: prev.deliverySlabs.map((s) =>
           s.id === slabId ? { ...s, baseFeePaise, maxFeePaise } : s
@@ -999,14 +819,18 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           baseFeePaise,
           maxFeePaise,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const updateFreeThreshold = useCallback(
     (freeAbovePaise: number) => {
-      persist((prev) => ({ ...prev, freeAbovePaise }));
+      setStore((prev) => ({ ...prev, freeAbovePaise }));
 
       fetch("/api/admin/pricing", {
         method: "PATCH",
@@ -1015,14 +839,18 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           action: "UPDATE_FREE_THRESHOLD",
           freeAbovePaise,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const updateOrderStatus = useCallback(
     (orderId: string, status: OrderStatus, riderName?: string) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         orders: prev.orders.map((o) =>
           o.id !== orderId
@@ -1047,9 +875,13 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           status,
           riderName,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const verifyChikhliPickupOtp = useCallback(
@@ -1071,13 +903,13 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       if (!data.ok || !data.order) return false;
 
       const updatedOrder = data.order;
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         orders: prev.orders.map((o) => (o.id === orderId ? updatedOrder : o)),
       }));
       return true;
     },
-    [persist]
+    []
   );
 
   const recordWalkInPosSale = useCallback(
@@ -1110,10 +942,13 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
       const posOrder = data.order;
       const posMovements = data.movements ?? [];
 
-      persist((prev) => {
+      setStore((prev) => {
         const qtyMap = new Map<string, number>();
         for (const item of payload.items) {
-          qtyMap.set(item.variantId, (qtyMap.get(item.variantId) ?? 0) + item.quantity);
+          qtyMap.set(
+            item.variantId,
+            (qtyMap.get(item.variantId) ?? 0) + item.quantity
+          );
         }
 
         return {
@@ -1133,12 +968,12 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
 
       return posOrder;
     },
-    [persist]
+    []
   );
 
   const updateExchangeStatus = useCallback(
     (exchangeId: string, status: ExchangeRequest["status"]) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         exchanges: prev.exchanges.map((ex) =>
           ex.id === exchangeId ? { ...ex, status } : ex
@@ -1149,9 +984,13 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const addHeroPoster = useCallback(
@@ -1160,31 +999,38 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         ...poster,
         id: `poster-${Date.now().toString(36)}`,
       };
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
-        heroPosters: [...(prev.heroPosters ?? INITIAL_HERO_POSTERS), created],
+        heroPosters: [...prev.heroPosters, created],
       }));
       fetch("/api/admin/posters", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(created),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
       return created;
     },
-    [persist]
+    [syncFromServer]
   );
 
   const updateHeroPoster = useCallback(
     (posterId: string, updates: Partial<HeroPoster>) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
-        heroPosters: (prev.heroPosters ?? INITIAL_HERO_POSTERS).map((p) =>
+        heroPosters: prev.heroPosters.map((p) =>
           p.id === posterId ? { ...p, ...updates } : p
         ),
       }));
 
       const prevMerged = pendingPosterPatchesRef.current.get(posterId) ?? {};
-      pendingPosterPatchesRef.current.set(posterId, { ...prevMerged, ...updates });
+      pendingPosterPatchesRef.current.set(posterId, {
+        ...prevMerged,
+        ...updates,
+      });
 
       const existingTimer = posterPatchTimersRef.current.get(posterId);
       if (existingTimer) clearTimeout(existingTimer);
@@ -1199,36 +1045,43 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(merged),
-        }).catch(() => {});
+        })
+          .then((res) => {
+            if (!res.ok) syncFromServer();
+          })
+          .catch(() => syncFromServer());
       }, 350);
 
       posterPatchTimersRef.current.set(posterId, timer);
     },
-    [persist]
+    [syncFromServer]
   );
 
   const deleteHeroPoster = useCallback(
     (posterId: string) => {
-      persist((prev) => {
-        const list = prev.heroPosters ?? INITIAL_HERO_POSTERS;
-        if (list.length <= 1) return prev;
+      setStore((prev) => {
+        if (prev.heroPosters.length <= 1) return prev;
         return {
           ...prev,
-          heroPosters: list.filter((p) => p.id !== posterId),
+          heroPosters: prev.heroPosters.filter((p) => p.id !== posterId),
         };
       });
 
       fetch(`/api/admin/posters/${encodeURIComponent(posterId)}`, {
         method: "DELETE",
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const moveHeroPoster = useCallback(
     (posterId: string, direction: "up" | "down") => {
-      persist((prev) => {
-        const list = [...(prev.heroPosters ?? INITIAL_HERO_POSTERS)];
+      setStore((prev) => {
+        const list = [...prev.heroPosters];
         const idx = list.findIndex((p) => p.id === posterId);
         if (idx === -1) return prev;
         const swapIdx = direction === "up" ? idx - 1 : idx + 1;
@@ -1245,17 +1098,21 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           posterId,
           direction,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
 
   const updatePosterSliderConfig = useCallback(
     (updates: Partial<PosterSliderConfig>) => {
-      persist((prev) => ({
+      setStore((prev) => ({
         ...prev,
         posterSliderConfig: {
-          ...(prev.posterSliderConfig ?? INITIAL_POSTER_SLIDER_CONFIG),
+          ...prev.posterSliderConfig,
           ...updates,
         },
       }));
@@ -1267,42 +1124,34 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
           action: "SLIDER_CONFIG",
           ...updates,
         }),
-      }).catch(() => {});
+      })
+        .then((res) => {
+          if (!res.ok) syncFromServer();
+        })
+        .catch(() => syncFromServer());
     },
-    [persist]
+    [syncFromServer]
   );
-
-  const resetDemoState = useCallback(() => {
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    cachedRaw = null;
-    cachedSnapshot = DEFAULT_PERSISTED_STATE;
-    listeners.forEach((cb) => cb());
-  }, []);
 
   return (
     <MSquareContext.Provider
       value={{
-        hydrated,
-        theme: state.theme ?? "pearl",
+        hydrated: true,
+        theme,
         toggleTheme,
-        heroPosters: state.heroPosters ?? INITIAL_HERO_POSTERS,
-        posterSliderConfig:
-          state.posterSliderConfig ?? INITIAL_POSTER_SLIDER_CONFIG,
-        audiences: state.audiences,
-        products: state.products,
-        priceSchedules: state.priceSchedules,
-        coupons: state.coupons,
-        deliverySlabs: state.deliverySlabs,
-        freeAbovePaise: state.freeAbovePaise,
+        heroPosters: store.heroPosters,
+        posterSliderConfig: store.posterSliderConfig,
+        audiences: store.audiences,
+        products: store.products,
+        priceSchedules: store.priceSchedules,
+        coupons: store.coupons,
+        deliverySlabs: store.deliverySlabs,
+        freeAbovePaise: store.freeAbovePaise,
         razorpayEnabled,
-        orders: state.orders,
-        exchanges: state.exchanges,
-        movements: state.movements,
-        cartItems: state.cartItems,
+        orders: store.orders,
+        exchanges: store.exchanges,
+        movements: store.movements,
+        cartItems,
         cartCount,
         cartOpen,
         setCartOpen,
@@ -1316,11 +1165,11 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         goBack,
         registerStepBackHandler,
         completeCheckoutRedirect,
-        fulfillmentMode: state.fulfillmentMode,
+        fulfillmentMode,
         setFulfillmentMode,
         selectedLocation,
         setSelectedLocationId,
-        appliedCouponCode: state.appliedCouponCode,
+        appliedCouponCode,
         applyCoupon,
         quote,
         addToCart,
@@ -1346,7 +1195,6 @@ export function MSquareProvider({ children }: { children: React.ReactNode }) {
         deleteHeroPoster,
         moveHeroPoster,
         updatePosterSliderConfig,
-        resetDemoState,
       }}
     >
       {children}
