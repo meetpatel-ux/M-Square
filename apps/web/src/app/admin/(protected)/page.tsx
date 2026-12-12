@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -98,11 +99,17 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row max-w-[1440px] mx-auto w-full px-3 sm:px-6 py-4 gap-5">
       {/* Matte Black Sidebar */}
-      <aside className="lg:w-60 shrink-0 glass-dark p-4 flex flex-col justify-between gap-6 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)]">
+      <aside className="lg:w-60 shrink-0 glass-dark rounded-lg p-4 flex flex-col justify-between gap-6 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)]">
         <div className="space-y-6">
           <div className="flex items-center gap-2.5 px-2 pt-1">
-            <div className="w-8 h-8 bg-crimson text-white flex items-center justify-center font-mono font-bold text-xs">
-              M²
+            <div className="w-9 h-9 rounded-md bg-white p-0.5 flex items-center justify-center shrink-0">
+              <Image
+                src="/images/msquare-mark.png"
+                alt="M Square"
+                width={32}
+                height={32}
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <div className="text-sm font-semibold tracking-[0.14em] text-white">
@@ -123,7 +130,7 @@ export default function AdminDashboardPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`px-4 py-2.5 text-sm font-medium flex items-center gap-2.5 whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-md text-sm font-medium flex items-center gap-2.5 whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? "bg-white text-[#111215] font-semibold"
                       : "text-zinc-300 hover:text-white hover:bg-white/10"
@@ -141,7 +148,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="px-3.5 py-2 bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-2 cursor-pointer"
+            className="px-3.5 py-2 rounded-md bg-white/10 hover:bg-white/15 text-xs font-medium text-white flex items-center justify-center gap-2 cursor-pointer"
           >
             {theme === "charcoal" ? (
               <>
@@ -158,7 +165,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/"
-            className="px-3.5 py-2 bg-white text-[#111215] hover:bg-zinc-200 text-xs font-semibold flex items-center justify-center gap-1.5"
+            className="px-3.5 py-2 rounded-md bg-white text-[#111215] hover:bg-zinc-200 text-xs font-semibold flex items-center justify-center gap-1.5"
           >
             <span>Storefront</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -167,7 +174,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={handleAdminLogout}
-            className="px-3.5 py-2 bg-crimson hover:opacity-90 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 rounded-md bg-crimson hover:opacity-90 text-xs font-semibold text-white flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -179,7 +186,7 @@ export default function AdminDashboardPage() {
       <div className="flex-1 min-w-0 space-y-5 pb-10">
         {activeTab === "overview" && (
           <div className="space-y-5">
-            <div className="glass-surface p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="glass-surface rounded-lg p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-2xl sm:text-3xl font-semibold text-ink">
                   Dashboard
@@ -192,21 +199,21 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("posters")}
-                  className="btn-glass px-4 py-2 text-sm font-medium cursor-pointer"
+                  className="btn-glass rounded-md px-4 py-2 text-sm font-medium cursor-pointer"
                 >
                   Posters
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("pricing")}
-                  className="btn-monochrome px-4 py-2 text-sm font-semibold cursor-pointer"
+                  className="btn-monochrome rounded-md px-4 py-2 text-sm font-semibold cursor-pointer"
                 >
                   Pricing
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("pos")}
-                  className="btn-crimson px-4 py-2 text-sm font-semibold cursor-pointer"
+                  className="btn-crimson rounded-md px-4 py-2 text-sm font-semibold cursor-pointer"
                 >
                   Walk-In POS
                 </button>
@@ -215,7 +222,7 @@ export default function AdminDashboardPage() {
 
             {/* KPI Tiles */}
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
-              <div className="glass-dark p-5 space-y-1.5">
+              <div className="glass-dark rounded-lg p-5 space-y-1.5">
                 <span className="text-xs font-mono text-dark-card-muted">
                   Revenue
                 </span>
@@ -227,7 +234,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="glass-surface p-5 space-y-1.5">
+              <div className="glass-surface rounded-lg p-5 space-y-1.5">
                 <span className="text-xs font-mono text-ink-muted flex items-center gap-1.5">
                   <Store className="w-4 h-4 text-ink" />
                   Pickups
@@ -238,7 +245,7 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-ink-muted">Chikhli HQ</div>
               </div>
 
-              <div className="glass-surface p-5 space-y-1.5">
+              <div className="glass-surface rounded-lg p-5 space-y-1.5">
                 <span className="text-xs font-mono text-ink-muted flex items-center gap-1.5">
                   <Truck className="w-4 h-4 text-crimson" />
                   Deliveries
@@ -249,7 +256,7 @@ export default function AdminDashboardPage() {
                 <div className="text-xs text-ink-muted">Navsari/Valsad</div>
               </div>
 
-              <div className="glass-surface p-5 space-y-1.5">
+              <div className="glass-surface rounded-lg p-5 space-y-1.5">
                 <span className="text-xs font-mono text-ink-muted">
                   Exchanges
                 </span>
@@ -261,7 +268,7 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <div className="glass-surface p-5 space-y-3">
+              <div className="glass-surface rounded-lg p-5 space-y-3">
                 <h3 className="text-sm font-semibold text-ink">
                   Low Stock (≤ 8)
                 </h3>
@@ -269,7 +276,7 @@ export default function AdminDashboardPage() {
                   {stats.lowStockSkus.map((entry) => (
                     <div
                       key={entry.variant.id}
-                      className="bg-field border border-line px-4 py-3 flex items-center justify-between text-sm"
+                      className="rounded-md bg-field border border-line px-4 py-3 flex items-center justify-between text-sm"
                     >
                       <span className="font-medium text-ink truncate">
                         {entry.product} · {entry.variant.sizeLabel}
@@ -282,7 +289,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="glass-surface p-5 space-y-3">
+              <div className="glass-surface rounded-lg p-5 space-y-3">
                 <h3 className="text-sm font-semibold text-ink">
                   Recent Stock Ledger
                 </h3>
@@ -290,7 +297,7 @@ export default function AdminDashboardPage() {
                   {movements.map((mov) => (
                     <div
                       key={mov.id}
-                      className="bg-field border border-line px-4 py-3 flex items-center justify-between gap-2 text-sm"
+                      className="rounded-md bg-field border border-line px-4 py-3 flex items-center justify-between gap-2 text-sm"
                     >
                       <div className="min-w-0">
                         <div className="font-medium text-ink truncate">

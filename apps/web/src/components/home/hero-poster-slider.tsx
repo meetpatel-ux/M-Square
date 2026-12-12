@@ -192,14 +192,14 @@ export function PosterSlideCanvas({
           >
             {poster.badge && (
               <span
-                className={`px-3 py-1 border text-xs font-semibold tracking-wider uppercase ${styles.badgeClass}`}
+                className={`px-3 py-1 rounded border text-xs font-semibold tracking-wider uppercase ${styles.badgeClass}`}
               >
                 {poster.badge}
               </span>
             )}
             {poster.offerPillText && (
               <span
-                className={`px-3 py-1 text-xs font-semibold tracking-wide ${styles.offerClass}`}
+                className={`px-3 py-1 rounded text-xs font-semibold tracking-wide ${styles.offerClass}`}
               >
                 {poster.offerPillText}
               </span>
@@ -241,7 +241,7 @@ export function PosterSlideCanvas({
               {poster.primaryCtaLabel && (
                 <Link
                   href={poster.primaryCtaHref || "#catalog"}
-                  className={`px-6 py-3 transition-colors text-sm font-semibold inline-flex items-center gap-2 ${styles.primaryBtnClass}`}
+                  className={`px-6 py-3 rounded-md transition-colors text-sm font-semibold inline-flex items-center gap-2 ${styles.primaryBtnClass}`}
                 >
                   <span>{poster.primaryCtaLabel}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -251,7 +251,7 @@ export function PosterSlideCanvas({
               {showSecondaryCta && (
                 <Link
                   href={poster.secondaryCtaHref || "/shop/men"}
-                  className={`px-6 py-3 transition-colors text-sm font-medium inline-flex items-center gap-2 ${styles.secondaryBtnClass}`}
+                  className={`px-6 py-3 rounded-md transition-colors text-sm font-medium inline-flex items-center gap-2 ${styles.secondaryBtnClass}`}
                 >
                   <span>{poster.secondaryCtaLabel}</span>
                 </Link>
@@ -260,11 +260,11 @@ export function PosterSlideCanvas({
           )}
         </div>
 
-        {/* Minimal Square Info Blocks */}
+        {/* Subtle Rounded Info Blocks */}
         {poster.showServiceCards && !isCentered && !compact && (
           <div className="lg:col-span-5 flex flex-col gap-2.5 lg:items-end">
             <div
-              className={`w-full max-w-xs px-4 py-3.5 border flex items-center gap-3 ${styles.serviceCardClass}`}
+              className={`w-full max-w-xs rounded-md px-4 py-3.5 border flex items-center gap-3 ${styles.serviceCardClass}`}
             >
               <Store className="w-5 h-5 shrink-0" />
               <div>
@@ -276,7 +276,7 @@ export function PosterSlideCanvas({
             </div>
 
             <div
-              className={`w-full max-w-xs px-4 py-3.5 border flex items-center gap-3 ${styles.serviceCardClass}`}
+              className={`w-full max-w-xs rounded-md px-4 py-3.5 border flex items-center gap-3 ${styles.serviceCardClass}`}
             >
               <Truck className="w-5 h-5 shrink-0" />
               <div>
@@ -333,7 +333,7 @@ export function HeroPosterSlider() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative overflow-hidden border border-line min-h-[420px] lg:min-h-[500px]"
+          className="relative rounded-lg overflow-hidden border border-line min-h-[420px] lg:min-h-[500px]"
         >
           <PosterSlideCanvas
             poster={activePoster}
@@ -342,14 +342,14 @@ export function HeroPosterSlider() {
 
           {slides.length > 1 && (
             <div className="absolute inset-x-5 sm:inset-x-8 bottom-4 z-20 flex items-center justify-between gap-4 pointer-events-none">
-              <div className="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 bg-black/50 border border-white/20">
+              <div className="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-black/50 border border-white/20">
                 {slides.map((slide, idx) => (
                   <button
                     key={slide.id}
                     type="button"
                     onClick={() => setIndexState(idx)}
                     aria-label={`Slide ${idx + 1}`}
-                    className={`h-1.5 transition-all duration-150 cursor-pointer ${
+                    className={`h-1.5 rounded-sm transition-all duration-150 cursor-pointer ${
                       idx === currentIdx
                         ? "w-6 bg-white"
                         : "w-2 bg-white/40 hover:bg-white/75"
@@ -362,7 +362,7 @@ export function HeroPosterSlider() {
                 <button
                   type="button"
                   onClick={() => setPaused((p) => !p)}
-                  className={`p-2 transition-colors cursor-pointer ${styles.controlClass}`}
+                  className={`p-2 rounded-md transition-colors cursor-pointer ${styles.controlClass}`}
                   aria-label="Toggle autoplay"
                 >
                   {paused ? (
@@ -378,7 +378,7 @@ export function HeroPosterSlider() {
                       (prev) => (prev - 1 + slides.length) % slides.length
                     )
                   }
-                  className={`p-2 transition-colors cursor-pointer ${styles.controlClass}`}
+                  className={`p-2 rounded-md transition-colors cursor-pointer ${styles.controlClass}`}
                   aria-label="Previous poster"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -388,7 +388,7 @@ export function HeroPosterSlider() {
                   onClick={() =>
                     setIndexState((prev) => (prev + 1) % slides.length)
                   }
-                  className={`p-2 transition-colors cursor-pointer ${styles.controlClass}`}
+                  className={`p-2 rounded-md transition-colors cursor-pointer ${styles.controlClass}`}
                   aria-label="Next poster"
                 >
                   <ChevronRight className="w-4 h-4" />

@@ -107,31 +107,36 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Minimal Crisp Square Surfaces (Zero Blur / Zero Lag) */
+/* Minimal Subtle-Rounded Surfaces (Zero Blur / Zero Lag) */
 .glass-surface {
   background: var(--field-solid);
   border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 .glass-dark {
   background: var(--dark-card);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--dark-card-ink);
+  border-radius: 8px;
 }
 
 .glass-nav {
   background: var(--nav-bg);
   border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 .glass-drawer {
   background: var(--drawer-bg);
   border: 1px solid var(--line-strong);
+  border-radius: 8px;
 }
 
 .glass-pill {
   background: var(--pill-bg);
   border: 1px solid var(--line);
+  border-radius: 6px;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
@@ -144,6 +149,7 @@ body {
   position: relative;
   background: var(--field-solid);
   border: 1px solid var(--line);
+  border-radius: 8px;
   transition: border-color 150ms ease;
 }
 
@@ -158,6 +164,7 @@ body {
 .btn-monochrome {
   background: var(--accent);
   color: var(--accent-ink);
+  border-radius: 6px;
   transition: background-color 140ms ease, opacity 140ms ease;
 }
 
@@ -168,6 +175,7 @@ body {
 .btn-crimson {
   background: var(--crimson);
   color: var(--crimson-ink);
+  border-radius: 6px;
   transition: background-color 140ms ease, opacity 140ms ease;
 }
 
@@ -179,6 +187,7 @@ body {
   background: var(--pill-bg);
   color: var(--ink);
   border: 1px solid var(--line-strong);
+  border-radius: 6px;
   transition: background-color 140ms ease;
 }
 
@@ -197,5 +206,5 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--line-strong);
-  border-radius: 0;
+  border-radius: 4px;
 }

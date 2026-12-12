@@ -42,8 +42,8 @@ export function ProductCard({
 
   return (
     <article className="glass-card p-2.5 flex flex-col gap-3 group">
-      {/* Square Image Container */}
-      <div className="relative aspect-[3/4] overflow-hidden bg-field">
+      {/* Image Container */}
+      <div className="relative aspect-[3/4] rounded-md overflow-hidden bg-field">
         <Link
           href={`/product/${product.slug}`}
           className="block relative w-full h-full"
@@ -59,7 +59,7 @@ export function ProductCard({
 
         {pillText && (
           <span
-            className={`absolute top-2.5 left-2.5 px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase pointer-events-none ${
+            className={`absolute top-2.5 left-2.5 px-2.5 py-1 rounded text-[11px] font-semibold tracking-wider uppercase pointer-events-none ${
               isRedPill
                 ? "bg-crimson text-crimson-ink"
                 : "bg-dark-card text-dark-card-ink"
@@ -73,7 +73,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={() => onQuickView(product)}
-            className="absolute top-2.5 right-2.5 p-2 bg-white text-[#111215] border border-line opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150 cursor-pointer"
+            className="absolute top-2.5 right-2.5 p-2 rounded-md bg-white text-[#111215] border border-line opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150 cursor-pointer"
             aria-label={`Quick view ${product.title}`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -103,7 +103,7 @@ export function ProductCard({
                 type="button"
                 disabled={vAvail === 0}
                 onClick={() => setSelectedVariantIdx(idx)}
-                className={`px-2.5 py-1 text-xs font-mono font-semibold border transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                   selected
                     ? "bg-accent text-accent-ink border-transparent"
                     : "bg-field text-ink-soft border-line hover:border-line-strong"

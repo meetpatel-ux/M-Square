@@ -54,7 +54,7 @@ function VariantPricingRow({
   };
 
   return (
-    <tr className="hover:bg-field/60 transition-colors">
+    <tr className="hover:bg-field/60 transition-colors rounded-md">
       <td className="py-3.5 pr-4">
         <div className="font-semibold text-ink text-sm">{product.title}</div>
         <div className="text-xs font-mono text-ink-muted">
@@ -67,7 +67,7 @@ function VariantPricingRow({
           min={1}
           value={priceRupees}
           onChange={(e) => setPriceRupees(e.target.value)}
-          className="w-22 bg-field border border-line px-3 py-2 text-sm font-mono text-ink"
+          className="w-22 bg-field border border-line px-3 py-2 text-sm font-mono text-ink rounded-md"
         />
       </td>
       <td className="py-3.5 pr-3">
@@ -78,7 +78,7 @@ function VariantPricingRow({
             setDiscountType(nextType);
             if (nextType ==="NONE") setDiscountValue("0");
           }}
-          className="bg-field-solid border border-line px-3 py-2 text-sm text-ink"
+          className="bg-field-solid border border-line px-3 py-2 text-sm text-ink rounded-md"
         >
           <option value="NONE">None</option>
           <option value="PERCENT">% Off</option>
@@ -92,7 +92,7 @@ function VariantPricingRow({
           disabled={discountType ==="NONE"}
           value={discountValue}
           onChange={(e) => setDiscountValue(e.target.value)}
-          className="w-18 bg-field border border-line px-3 py-2 text-sm font-mono text-ink disabled:opacity-40"
+          className="w-18 bg-field border border-line px-3 py-2 text-sm font-mono text-ink disabled:opacity-40 rounded-md"
         />
       </td>
       <td className="py-3.5 pr-3">
@@ -103,7 +103,7 @@ function VariantPricingRow({
             isPremium
               ?"bg-crimson text-white"
               :"bg-field text-ink-soft"
-          }`}
+          } rounded-md`}
         >
           {isPremium ?"Premium" :"Regular"}
         </button>
@@ -148,7 +148,7 @@ export function AdminPricingTab() {
           {priceSchedules.map((sched) => (
             <div
               key={sched.id}
-              className="bg-field border border-line px-4 py-3 flex items-center gap-4"
+              className="bg-field border border-line px-4 py-3 flex items-center gap-4 rounded-md"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink">
                 <Clock className="w-4 h-4 text-crimson" />
@@ -163,7 +163,7 @@ export function AdminPricingTab() {
                   sched.isActive
                     ?"bg-crimson text-white"
                     :"bg-accent text-accent-ink"
-                }`}
+                } rounded-md`}
               >
                 {sched.isActive ?"Active" :"Enable"}
               </button>

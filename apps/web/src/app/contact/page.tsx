@@ -52,7 +52,7 @@ export default function ContactPage() {
               href="https://wa.me/917990229498"
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2.5 bg-white text-[#111215] text-sm font-semibold inline-flex items-center gap-2 hover:bg-zinc-200 transition-colors"
+              className="px-4 py-2.5 bg-white text-[#111215] text-sm font-semibold inline-flex items-center gap-2 hover:bg-zinc-200 transition-colors rounded-md"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp</span>
@@ -92,7 +92,7 @@ export default function ContactPage() {
       {/* Warehouse & Quick Message */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
         <div className="md:col-span-5 glass-surface p-6 space-y-3">
-          <div className="w-10 h-10 bg-dark-card text-white flex items-center justify-center">
+          <div className="w-10 h-10 bg-dark-card text-white flex items-center justify-center rounded-md">
             <Store className="w-5 h-5" />
           </div>
           <h3 className="text-lg font-semibold text-ink">
@@ -114,7 +114,7 @@ export default function ContactPage() {
         >
           <h3 className="text-lg font-semibold text-ink">Quick Inquiry</h3>
           {sent && (
-            <div className="bg-field border border-line px-4 py-2.5 text-sm text-ink flex items-center gap-2">
+            <div className="bg-field border border-line px-4 py-2.5 text-sm text-ink flex items-center gap-2 rounded-md">
               <CheckCircle2 className="w-4 h-4 text-crimson" />
               <span>Message noted! Our Chikhli team will call you shortly.</span>
             </div>
@@ -126,7 +126,7 @@ export default function ContactPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your Name"
-              className="bg-field border border-line px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-ink"
+              className="bg-field border border-line px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
             />
             <input
               required
@@ -134,7 +134,7 @@ export default function ContactPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Mobile Number"
-              className="bg-field border border-line px-4 py-2.5 text-sm font-mono text-ink focus:outline-none focus:border-ink"
+              className="bg-field border border-line px-4 py-2.5 text-sm font-mono text-ink focus:outline-none focus:border-ink rounded-md"
             />
           </div>
           <textarea
@@ -142,7 +142,7 @@ export default function ContactPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Ask about sizes, Chikhli pickup, or Navsari/Valsad delivery..."
-            className="w-full bg-field border border-line px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-ink"
+            className="w-full bg-field border border-line px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
           />
           <button
             type="submit"

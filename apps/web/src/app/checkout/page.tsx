@@ -324,7 +324,7 @@ export default function CheckoutPage() {
               step === "details"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
-            }`}
+            } rounded-md`}
           >
             1 · Details &amp; Delivery
           </button>
@@ -341,7 +341,7 @@ export default function CheckoutPage() {
               step === "payment"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
-            }`}
+            } rounded-md`}
           >
             2 · Payment
           </button>
@@ -371,7 +371,7 @@ export default function CheckoutPage() {
             <>
               {/* Fulfillment Switch */}
               <div className="glass-surface p-5 space-y-3">
-                <div className="grid grid-cols-2 gap-1 p-1 bg-field border border-line">
+                <div className="grid grid-cols-2 gap-1 p-1 bg-field border border-line rounded-md">
                   <button
                     type="button"
                     onClick={() => setFulfillmentMode("LOCAL_DELIVERY")}
@@ -379,7 +379,7 @@ export default function CheckoutPage() {
                       fulfillmentMode === "LOCAL_DELIVERY"
                         ? "bg-accent text-accent-ink"
                         : "text-ink-soft"
-                    }`}
+                    } rounded-md`}
                   >
                     <Truck className="w-4 h-4" />
                     <span>Home Delivery</span>
@@ -391,7 +391,7 @@ export default function CheckoutPage() {
                       fulfillmentMode === "WAREHOUSE_PICKUP"
                         ? "bg-accent text-accent-ink"
                         : "text-ink-soft"
-                    }`}
+                    } rounded-md`}
                   >
                     <Store className="w-4 h-4" />
                     <span>Chikhli Pickup (₹0)</span>
@@ -408,7 +408,7 @@ export default function CheckoutPage() {
                     placeholder="Full Name (e.g. Rohan Desai)"
                     value={customerName}
                     onChange={(e) => setNameInput(e.target.value)}
-                    className="w-full bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink"
+                    className="w-full bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink rounded-md"
                   />
                   <input
                     required
@@ -416,7 +416,7 @@ export default function CheckoutPage() {
                     placeholder="10-Digit Mobile Number"
                     value={customerPhone}
                     onChange={(e) => setPhoneInput(e.target.value)}
-                    className="w-full bg-field border border-line px-4 py-3 text-base font-mono text-ink focus:outline-none focus:border-ink"
+                    className="w-full bg-field border border-line px-4 py-3 text-base font-mono text-ink focus:outline-none focus:border-ink rounded-md"
                   />
                 </div>
 
@@ -425,7 +425,7 @@ export default function CheckoutPage() {
                     <select
                       value={selectedLocation.id}
                       onChange={(e) => setSelectedLocationId(e.target.value)}
-                      className="w-full bg-field-solid border border-line px-4 py-3 text-base text-ink focus:outline-none"
+                      className="w-full bg-field-solid border border-line px-4 py-3 text-base text-ink focus:outline-none rounded-md"
                     >
                       {NAVSARI_VALSAD_LOCATIONS.map((loc) => (
                         <option key={loc.id} value={loc.id}>
@@ -439,11 +439,11 @@ export default function CheckoutPage() {
                       placeholder="House / Society / Landmark"
                       value={addressLine}
                       onChange={(e) => setAddressInput(e.target.value)}
-                      className="w-full bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink"
+                      className="w-full bg-field border border-line px-4 py-3 text-base text-ink focus:outline-none focus:border-ink rounded-md"
                     />
                   </div>
                 ) : (
-                  <div className="bg-field border border-line p-4 text-sm text-ink-soft">
+                  <div className="bg-field border border-line p-4 text-sm text-ink-soft rounded-md">
                     Chikhli Warehouse Counter · Open 10 AM – 8 PM · Try &amp; collect free with 6-digit OTP.
                   </div>
                 )}
@@ -492,7 +492,7 @@ export default function CheckoutPage() {
                       paymentMethod === "RAZORPAY_UPI"
                         ? "bg-dark-card text-dark-card-ink border-transparent"
                         : "bg-field text-ink-soft border-line"
-                    }`}
+                    } rounded-md`}
                   >
                     <Smartphone className="w-5 h-5 mb-2" />
                     <div className="text-base font-semibold">Razorpay UPI</div>
@@ -509,7 +509,7 @@ export default function CheckoutPage() {
                       paymentMethod === "COD"
                         ? "bg-dark-card text-dark-card-ink border-transparent"
                         : "bg-field text-ink-soft border-line"
-                    }`}
+                    } rounded-md`}
                   >
                     <Banknote className="w-5 h-5 mb-2" />
                     <div className="text-base font-semibold">
@@ -539,7 +539,7 @@ export default function CheckoutPage() {
                 <img
                   src={line.product.gallery?.[0] ?? line.product.image}
                   alt={line.product.title}
-                  className="w-13 h-15 object-cover border border-line"
+                  className="w-13 h-15 object-cover border border-line rounded-md"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="font-semibold text-ink truncate">
@@ -588,7 +588,7 @@ export default function CheckoutPage() {
           </div>
 
           {checkoutError && (
-            <div className="bg-crimson/15 border border-crimson/40 px-4 py-3 text-xs font-medium text-crimson">
+            <div className="bg-crimson/15 border border-crimson/40 px-4 py-3 text-xs font-medium text-crimson rounded-md">
               {checkoutError}
             </div>
           )}

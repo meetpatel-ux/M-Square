@@ -61,7 +61,7 @@ export function StaffSecurityCard() {
       </div>
 
       {errorMsg && (
-        <div className="bg-crimson/15 border border-crimson/35 px-3.5 py-2 text-xs font-medium text-crimson">
+        <div className="bg-crimson/15 border border-crimson/35 px-3.5 py-2 text-xs font-medium text-crimson rounded-md">
           {errorMsg}
         </div>
       )}
@@ -73,7 +73,7 @@ export function StaffSecurityCard() {
           value={currentPasscode}
           onChange={(e) => setCurrentPasscode(e.target.value)}
           placeholder="Current passcode"
-          className="bg-field border border-line px-3.5 py-2.5 text-sm text-ink"
+          className="bg-field border border-line px-3.5 py-2.5 text-sm text-ink rounded-md"
         />
         <input
           required
@@ -82,7 +82,7 @@ export function StaffSecurityCard() {
           value={newPasscode}
           onChange={(e) => setNewPasscode(e.target.value)}
           placeholder="New personal passcode (8+ chars)"
-          className="bg-field border border-line px-3.5 py-2.5 text-sm text-ink"
+          className="bg-field border border-line px-3.5 py-2.5 text-sm text-ink rounded-md"
         />
         <button
           type="submit"

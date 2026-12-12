@@ -106,7 +106,7 @@ export function AdminPostersTab() {
               posterSliderConfig.autoPlay
                 ?"bg-accent text-accent-ink"
                 :"bg-field text-ink-soft"
-            }`}
+            } rounded-md`}
           >
             Auto: {posterSliderConfig.autoPlay ?"ON" :"OFF"}
           </button>
@@ -118,7 +118,7 @@ export function AdminPostersTab() {
                 intervalSeconds: Number(e.target.value),
               })
             }
-            className="bg-field-solid border border-line px-3 py-2 font-mono text-ink"
+            className="bg-field-solid border border-line px-3 py-2 font-mono text-ink rounded-md"
           >
             <option value={4}>4s</option>
             <option value={6}>6s</option>
@@ -133,7 +133,7 @@ export function AdminPostersTab() {
                 transitionStyle: e.target.value as"silk-slide" |"smooth-fade",
               })
             }
-            className="bg-field-solid border border-line px-3 py-2 text-ink"
+            className="bg-field-solid border border-line px-3 py-2 text-ink rounded-md"
           >
             <option value="silk-slide">Slide</option>
             <option value="smooth-fade">Fade</option>
@@ -162,7 +162,7 @@ export function AdminPostersTab() {
                   isSelected
                     ?"bg-field border-ink ring-1 ring-ink"
                     :"bg-field/50 border-line"
-                }`}
+                } rounded-md`}
               >
                 <button
                   type="button"
@@ -173,7 +173,7 @@ export function AdminPostersTab() {
                   <img
                     src={poster.imageUrl}
                     alt={poster.headlineLine1}
-                    className="w-12 h-14 object-cover border border-line shrink-0"
+                    className="w-12 h-14 object-cover border border-line shrink-0 rounded-md"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
@@ -185,7 +185,7 @@ export function AdminPostersTab() {
                           poster.isActive
                             ?"bg-crimson text-white"
                             :"bg-field text-ink-muted"
-                        }`}
+                        } rounded-md`}
                       >
                         {poster.isActive ?"Live" :"Hidden"}
                       </span>
@@ -289,7 +289,7 @@ export function AdminPostersTab() {
                         active
                           ?"border-crimson ring-1 ring-crimson bg-field"
                           :"border-line bg-field/50"
-                      }`}
+                      } rounded-md`}
                     >
                       <span
                         className="w-7 h-7 border border-line-strong flex items-center justify-center text-xs font-bold mb-1.5"
@@ -346,7 +346,7 @@ export function AdminPostersTab() {
                           selectedPoster.textAlignment === align
                             ?"bg-accent text-accent-ink font-semibold"
                             :"bg-field text-ink-soft"
-                        }`}
+                        } rounded-md`}
                       >
                         {align}
                       </button>
@@ -369,7 +369,7 @@ export function AdminPostersTab() {
                       selectedPoster.showServiceCards
                         ?"bg-accent text-accent-ink"
                         :"bg-field text-ink-soft"
-                    }`}
+                    } rounded-md`}
                   >
                     {selectedPoster.showServiceCards ?"Visible" :"Hidden"}
                   </button>
@@ -389,7 +389,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Badge (e.g. DROP 01)"
-                  className="bg-field border border-line px-3.5 py-2.5 text-ink"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink rounded-md"
                 />
                 <input
                   type="text"
@@ -400,7 +400,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Offer Pill (e.g. 25% OFF)"
-                  className="bg-field border border-line px-3.5 py-2.5 text-ink"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink rounded-md"
                 />
                 <input
                   type="text"
@@ -411,7 +411,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Headline 1"
-                  className="bg-field border border-line px-3.5 py-2.5 text-ink font-semibold"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink font-semibold rounded-md"
                 />
                 <input
                   type="text"
@@ -422,7 +422,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Headline 2"
-                  className="bg-field border border-line px-3.5 py-2.5 text-ink"
+                  className="bg-field border border-line px-3.5 py-2.5 text-ink rounded-md"
                 />
               </div>
 
@@ -435,7 +435,7 @@ export function AdminPostersTab() {
                   })
                 }
                 placeholder="Short 1-line subtitle"
-                className="w-full bg-field border border-line px-3.5 py-2.5 text-ink"
+                className="w-full bg-field border border-line px-3.5 py-2.5 text-ink rounded-md"
               />
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -448,7 +448,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Button 1"
-                  className="bg-field border border-line px-3 py-2 text-ink"
+                  className="bg-field border border-line px-3 py-2 text-ink rounded-md"
                 />
                 <input
                   type="text"
@@ -459,7 +459,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="#catalog"
-                  className="bg-field border border-line px-3 py-2 font-mono text-ink-muted"
+                  className="bg-field border border-line px-3 py-2 font-mono text-ink-muted rounded-md"
                 />
                 <input
                   type="text"
@@ -470,7 +470,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="Button 2"
-                  className="bg-field border border-line px-3 py-2 text-ink"
+                  className="bg-field border border-line px-3 py-2 text-ink rounded-md"
                 />
                 <input
                   type="text"
@@ -481,7 +481,7 @@ export function AdminPostersTab() {
                     })
                   }
                   placeholder="/shop/men"
-                  className="bg-field border border-line px-3 py-2 font-mono text-ink-muted"
+                  className="bg-field border border-line px-3 py-2 font-mono text-ink-muted rounded-md"
                 />
               </div>
 
@@ -516,7 +516,7 @@ export function AdminPostersTab() {
                           active
                             ?"ring-2 ring-crimson border-crimson"
                             :"border-line opacity-80 hover:opacity-100"
-                        }`}
+                        } rounded-md`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img

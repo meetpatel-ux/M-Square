@@ -127,7 +127,7 @@ export function AdminPosTab() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Scan SKU / Name"
-              className="w-60 bg-field border border-line pl-9 pr-3.5 py-2 text-sm text-ink"
+              className="w-60 bg-field border border-line pl-9 pr-3.5 py-2 text-sm text-ink rounded-md"
             />
           </div>
         </div>
@@ -157,7 +157,7 @@ export function AdminPosTab() {
                     {formatINR(entry.pricing.effectiveUnitPricePaise)}
                   </div>
                 </div>
-                <div className="w-8 h-8 bg-accent text-accent-ink flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 bg-accent text-accent-ink flex items-center justify-center shrink-0 rounded-md">
                   <Plus className="w-4 h-4" />
                 </div>
               </button>
@@ -171,7 +171,7 @@ export function AdminPosTab() {
         <h3 className="text-base font-semibold">Counter Bill</h3>
 
         {lastPosOrder && (
-          <div className="bg-white/10 p-3 text-sm flex items-center gap-2">
+          <div className="bg-white/10 p-3 text-sm flex items-center gap-2 rounded-md">
             <CheckCircle2 className="w-4 h-4 text-crimson shrink-0" />
             <span>
               {lastPosOrder.orderNumber} ·{""}
@@ -181,7 +181,7 @@ export function AdminPosTab() {
         )}
 
         {posError && (
-          <div className="bg-crimson/20 border border-crimson/40 p-3 text-xs font-medium text-white">
+          <div className="bg-crimson/20 border border-crimson/40 p-3 text-xs font-medium text-white rounded-md">
             {posError}
           </div>
         )}
@@ -230,14 +230,14 @@ export function AdminPosTab() {
             value={customerName}
             onChange={(e) => setCustomerName(e.target.value)}
             placeholder="Name"
-            className="bg-white/10 px-3.5 py-2.5 text-white placeholder:text-zinc-400"
+            className="bg-white/10 px-3.5 py-2.5 text-white placeholder:text-zinc-400 rounded-md"
           />
           <input
             type="tel"
             value={customerPhone}
             onChange={(e) => setCustomerPhone(e.target.value)}
             placeholder="Phone"
-            className="bg-white/10 px-3.5 py-2.5 text-white font-mono placeholder:text-zinc-400"
+            className="bg-white/10 px-3.5 py-2.5 text-white font-mono placeholder:text-zinc-400 rounded-md"
           />
           <input
             type="number"
@@ -245,7 +245,7 @@ export function AdminPosTab() {
             value={extraDiscountRupees}
             onChange={(e) => setExtraDiscountRupees(e.target.value)}
             placeholder="Discount ₹"
-            className="bg-white/10 px-3.5 py-2.5 text-white font-mono"
+            className="bg-white/10 px-3.5 py-2.5 text-white font-mono rounded-md"
           />
           <select
             value={paymentMethod}

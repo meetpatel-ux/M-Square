@@ -55,7 +55,7 @@ export function AdminOrdersZonesTab({
                   <span className="font-mono text-base font-bold text-ink">
                     {order.orderNumber}
                   </span>
-                  <span className="px-3 py-0.5 bg-dark-card text-dark-card-ink text-xs font-semibold">
+                  <span className="px-3 py-0.5 bg-dark-card text-dark-card-ink text-xs font-semibold rounded">
                     {order.status.replaceAll("_","")}
                   </span>
                 </div>
@@ -85,7 +85,7 @@ export function AdminOrdersZonesTab({
                             [order.id]: e.target.value,
                           }));
                         }}
-                        className="w-28 bg-field border border-line pl-8 pr-3 py-1.5 text-xs font-mono text-ink"
+                        className="w-28 bg-field border border-line pl-8 pr-3 py-1.5 text-xs font-mono text-ink rounded"
                       />
                     </div>
                     <button
@@ -170,7 +170,7 @@ export function AdminOrdersZonesTab({
               type="number"
               value={thresholdRupees}
               onChange={(e) => setThresholdRupees(e.target.value)}
-              className="w-20 bg-field border border-line px-3 py-1 font-mono text-ink"
+              className="w-20 bg-field border border-line px-3 py-1 font-mono text-ink rounded-md"
             />
             <button
               type="button"
@@ -204,7 +204,7 @@ export function AdminOrdersZonesTab({
                       slab.maxFeePaise
                     )
                   }
-                  className="w-18 bg-field border border-line px-2.5 py-1.5 text-ink"
+                  className="w-18 bg-field border border-line px-2.5 py-1.5 text-ink rounded-md"
                 />
                 <span className="text-ink-muted">max</span>
                 <input
@@ -217,7 +217,7 @@ export function AdminOrdersZonesTab({
                       Math.round(Number(e.target.value || 0) * 100)
                     )
                   }
-                  className="w-18 bg-field border border-line px-2.5 py-1.5 text-ink"
+                  className="w-18 bg-field border border-line px-2.5 py-1.5 text-ink rounded-md"
                 />
               </div>
             </div>
@@ -233,7 +233,7 @@ export function AdminOrdersZonesTab({
         {exchanges.map((ex) => (
           <div
             key={ex.id}
-            className="bg-field p-4 flex flex-wrap items-center justify-between gap-3 text-sm"
+            className="bg-field p-4 flex flex-wrap items-center justify-between gap-3 text-sm rounded-md"
           >
             <div>
               <div className="font-semibold text-ink">
@@ -248,7 +248,7 @@ export function AdminOrdersZonesTab({
               onChange={(e) =>
                 updateExchangeStatus(ex.id, e.target.value as typeof ex.status)
               }
-              className="bg-field-solid border border-line px-3.5 py-1.5 text-xs font-mono text-ink"
+              className="bg-field-solid border border-line px-3.5 py-1.5 text-xs font-mono text-ink rounded"
             >
               <option value="REQUESTED">REQUESTED</option>
               <option value="APPROVED">APPROVED</option>
@@ -265,7 +265,7 @@ export function AdminOrdersZonesTab({
           {audiences.map((aud) => (
             <div
               key={aud.slug}
-              className="bg-field p-3.5 flex items-center justify-between"
+              className="bg-field p-3.5 flex items-center justify-between rounded-md"
             >
               <span className="text-sm font-semibold text-ink">{aud.name}</span>
               <button
@@ -275,7 +275,7 @@ export function AdminOrdersZonesTab({
                   aud.isActive
                     ?"bg-crimson text-white"
                     :"bg-accent text-accent-ink"
-                }`}
+                } rounded-md`}
               >
                 {aud.isActive ?"Live" :"Locked"}
               </button>

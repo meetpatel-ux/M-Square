@@ -98,7 +98,7 @@ export function AdminCatalogTab() {
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold text-ink">Add Product</h2>
           {createdMsg && (
-            <span className="px-3.5 py-1 bg-crimson text-white text-xs font-semibold">
+            <span className="px-3.5 py-1 bg-crimson text-white text-xs font-semibold rounded">
               Published
             </span>
           )}
@@ -110,18 +110,18 @@ export function AdminCatalogTab() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Title"
-            className="bg-field border border-line px-3.5 py-2 text-ink"
+            className="bg-field border border-line px-3.5 py-2 text-ink rounded-md"
           />
           <input
             value={subtitle}
             onChange={(e) => setSubtitle(e.target.value)}
             placeholder="Short subtitle"
-            className="bg-field border border-line px-3.5 py-2 text-ink"
+            className="bg-field border border-line px-3.5 py-2 text-ink rounded-md"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as CategorySlug)}
-            className="bg-field-solid border border-line px-3 py-2 text-ink"
+            className="bg-field-solid border border-line px-3 py-2 text-ink rounded-md"
           >
             {CATEGORIES.map((c) => (
               <option key={c.slug} value={c.slug}>
@@ -133,7 +133,7 @@ export function AdminCatalogTab() {
             value={fabric}
             onChange={(e) => setFabric(e.target.value)}
             placeholder="Fabric"
-            className="bg-field border border-line px-3.5 py-2 text-ink"
+            className="bg-field border border-line px-3.5 py-2 text-ink rounded-md"
           />
 
           <div className="flex gap-2">
@@ -142,7 +142,7 @@ export function AdminCatalogTab() {
               onChange={(e) =>
                 setFitType(e.target.value as Product["fitType"])
               }
-              className="flex-1 bg-field-solid border border-line px-2.5 py-2 text-ink"
+              className="flex-1 bg-field-solid border border-line px-2.5 py-2 text-ink rounded-md"
             >
               <option value="Baggy">Baggy</option>
               <option value="Oversized">Oversized</option>
@@ -153,7 +153,7 @@ export function AdminCatalogTab() {
             <input
               value={gsm}
               onChange={(e) => setGsm(e.target.value)}
-              className="w-20 bg-field border border-line px-2.5 py-2 text-ink"
+              className="w-20 bg-field border border-line px-2.5 py-2 text-ink rounded-md"
             />
           </div>
 
@@ -162,13 +162,13 @@ export function AdminCatalogTab() {
               value={sizeLabel}
               onChange={(e) => setSizeLabel(e.target.value)}
               placeholder="Size"
-              className="w-20 bg-field border border-line px-2.5 py-2 text-ink font-mono"
+              className="w-20 bg-field border border-line px-2.5 py-2 text-ink font-mono rounded-md"
             />
             <input
               value={colorName}
               onChange={(e) => setColorName(e.target.value)}
               placeholder="Color"
-              className="flex-1 bg-field border border-line px-2.5 py-2 text-ink"
+              className="flex-1 bg-field border border-line px-2.5 py-2 text-ink rounded-md"
             />
           </div>
 
@@ -178,14 +178,14 @@ export function AdminCatalogTab() {
               value={mrpRupees}
               onChange={(e) => setMrpRupees(e.target.value)}
               placeholder="MRP"
-              className="w-1/2 bg-field border border-line px-2.5 py-2 text-ink font-mono"
+              className="w-1/2 bg-field border border-line px-2.5 py-2 text-ink font-mono rounded-md"
             />
             <input
               type="number"
               value={priceRupees}
               onChange={(e) => setPriceRupees(e.target.value)}
               placeholder="Price"
-              className="w-1/2 bg-field border border-line px-2.5 py-2 text-ink font-mono"
+              className="w-1/2 bg-field border border-line px-2.5 py-2 text-ink font-mono rounded-md"
             />
           </div>
 
@@ -193,7 +193,7 @@ export function AdminCatalogTab() {
             <select
               value={discountType}
               onChange={(e) => setDiscountType(e.target.value as DiscountType)}
-              className="w-1/2 bg-field-solid border border-line px-2 py-2 text-ink"
+              className="w-1/2 bg-field-solid border border-line px-2 py-2 text-ink rounded-md"
             >
               <option value="NONE">None</option>
               <option value="PERCENT">% Off</option>
@@ -204,7 +204,7 @@ export function AdminCatalogTab() {
               disabled={discountType ==="NONE"}
               value={discountValue}
               onChange={(e) => setDiscountValue(e.target.value)}
-              className="w-1/2 bg-field border border-line px-2.5 py-2 text-ink font-mono disabled:opacity-40"
+              className="w-1/2 bg-field border border-line px-2.5 py-2 text-ink font-mono disabled:opacity-40 rounded-md"
             />
           </div>
         </div>
@@ -230,7 +230,7 @@ export function AdminCatalogTab() {
                 return (
                   <div
                     key={slotIdx}
-                    className="relative aspect-[4/5] overflow-hidden border border-line bg-field group"
+                    className="relative aspect-[4/5] overflow-hidden border border-line bg-field group rounded-md"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -238,14 +238,14 @@ export function AdminCatalogTab() {
                       alt={`Product upload ${slotIdx + 1}`}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-dark-card/85 text-white text-[10px] font-mono">
+                    <span className="absolute bottom-2 left-2 px-2 py-0.5 bg-dark-card/85 text-white text-[10px] font-mono rounded">
                       {slotIdx === 0 ?"Cover" :`Photo ${slotIdx + 1}`}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveImage(slotIdx)}
                       aria-label={`Remove photo ${slotIdx + 1}`}
-                      className="absolute top-2 right-2 p-1.5 bg-dark-card/90 text-white hover:bg-crimson cursor-pointer transition-colors"
+                      className="absolute top-2 right-2 p-1.5 bg-dark-card/90 text-white hover:bg-crimson cursor-pointer transition-colors rounded-md"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -256,7 +256,7 @@ export function AdminCatalogTab() {
               return (
                 <label
                   key={slotIdx}
-                  className="aspect-[4/5] border border-dashed border-line-strong bg-field hover:bg-field-solid flex flex-col items-center justify-center gap-1.5 text-ink-muted hover:text-ink cursor-pointer transition-colors p-3 text-center"
+                  className="aspect-[4/5] border border-dashed border-line-strong bg-field hover:bg-field-solid flex flex-col items-center justify-center gap-1.5 text-ink-muted hover:text-ink cursor-pointer transition-colors p-3 text-center rounded-md"
                 >
                   <ImagePlus className="w-5 h-5" />
                   <span className="text-xs font-medium">
@@ -283,7 +283,7 @@ export function AdminCatalogTab() {
             value={stock}
             onChange={(e) => setStock(e.target.value)}
             placeholder="Stock"
-            className="w-24 bg-field border border-line px-4 py-2 text-sm font-mono text-ink"
+            className="w-24 bg-field border border-line px-4 py-2 text-sm font-mono text-ink rounded-md"
           />
           <button
             type="button"
@@ -292,7 +292,7 @@ export function AdminCatalogTab() {
               isPremiumDiscount
                 ?"bg-crimson text-white"
                 :"bg-field text-ink-soft"
-            }`}
+            } rounded-md`}
           >
             {isPremiumDiscount ?"Premium (No Coupon)" :"Regular (Coupon OK)"}
           </button>
@@ -313,7 +313,7 @@ export function AdminCatalogTab() {
             p.variants.map((v) => (
               <div
                 key={v.id}
-                className="bg-field px-4 py-3 flex items-center justify-between gap-2 text-sm"
+                className="bg-field px-4 py-3 flex items-center justify-between gap-2 text-sm rounded-md"
               >
                 <div className="min-w-0">
                   <div className="font-semibold text-ink truncate">

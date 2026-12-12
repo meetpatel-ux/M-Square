@@ -18,7 +18,7 @@ function PlacedOrderBanner({ orders }: { orders: Order[] }) {
   return (
     <div className="glass-dark p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-crimson">
       <div className="flex items-start gap-3.5">
-        <div className="w-11 h-11 bg-crimson text-crimson-ink flex items-center justify-center shrink-0">
+        <div className="w-11 h-11 bg-crimson text-crimson-ink flex items-center justify-center shrink-0 rounded-md">
           <CheckCircle2 className="w-6 h-6" />
         </div>
         <div>
@@ -128,7 +128,7 @@ export default function OrdersPage() {
 
       {orders.length === 0 ? (
         <div className="glass-surface p-10 text-center space-y-4">
-          <div className="w-12 h-12 mx-auto bg-field border border-line flex items-center justify-center text-ink-muted">
+          <div className="w-12 h-12 mx-auto bg-field border border-line flex items-center justify-center text-ink-muted rounded-md">
             <Package className="w-6 h-6" />
           </div>
           {customerSession ? (
@@ -171,7 +171,7 @@ export default function OrdersPage() {
                   <span className="font-mono text-base font-bold text-ink">
                     {order.orderNumber}
                   </span>
-                  <span className="px-3 py-0.5 bg-dark-card text-dark-card-ink text-xs font-semibold">
+                  <span className="px-3 py-0.5 bg-dark-card text-dark-card-ink text-xs font-semibold rounded">
                     {order.status.replaceAll("_", " ")}
                   </span>
                 </div>
@@ -192,7 +192,7 @@ export default function OrdersPage() {
               </div>
 
               {order.pickupOtp && order.status !== "PICKED_UP" && (
-                <div className="bg-dark-card text-dark-card-ink px-4 py-3 flex items-center justify-between text-sm">
+                <div className="bg-dark-card text-dark-card-ink px-4 py-3 flex items-center justify-between text-sm rounded-md">
                   <span>Chikhli Pickup OTP</span>
                   <span className="font-mono text-lg font-bold tracking-[0.25em]">
                     {order.pickupOtp}
@@ -211,7 +211,7 @@ export default function OrdersPage() {
                       <img
                         src={item.image}
                         alt={item.productTitle}
-                        className="w-12 h-14 object-cover border border-line"
+                        className="w-12 h-14 object-cover border border-line rounded-md"
                       />
                       <div>
                         <div className="font-medium text-ink">
@@ -252,7 +252,7 @@ export default function OrdersPage() {
               <div key={ex.id} className="glass-surface p-4 space-y-1 text-xs">
                 <div className="flex justify-between font-semibold text-ink">
                   <span className="font-mono">{ex.orderNumber}</span>
-                  <span className="px-2 py-0.5 bg-crimson text-crimson-ink text-[10px]">
+                  <span className="px-2 py-0.5 bg-crimson text-crimson-ink text-[10px] rounded">
                     {ex.status}
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export default function OrdersPage() {
             <select
               value={selectedSku}
               onChange={(e) => setSelectedSku(e.target.value)}
-              className="w-full bg-field-solid border border-line px-3 py-2 text-xs text-ink"
+              className="w-full bg-field-solid border border-line px-3 py-2 text-xs text-ink rounded-md"
             >
               {exchangeModalOrder.items.map((item) => (
                 <option key={item.sku} value={item.sku}>
@@ -306,7 +306,7 @@ export default function OrdersPage() {
                 onChange={(e) =>
                   setReason(e.target.value as "SIZE_ISSUE" | "DEFECTIVE")
                 }
-                className="bg-field-solid border border-line px-3 py-2 text-xs text-ink"
+                className="bg-field-solid border border-line px-3 py-2 text-xs text-ink rounded-md"
               >
                 <option value="SIZE_ISSUE">Size Issue</option>
                 <option value="DEFECTIVE">Defect</option>
@@ -317,7 +317,7 @@ export default function OrdersPage() {
                 value={requestedSize}
                 onChange={(e) => setRequestedSize(e.target.value)}
                 placeholder="New size"
-                className="bg-field border border-line px-3 py-2 text-xs text-ink"
+                className="bg-field border border-line px-3 py-2 text-xs text-ink rounded-md"
               />
             </div>
 
@@ -329,7 +329,7 @@ export default function OrdersPage() {
                   handoverMode === "WAREHOUSE_DROP"
                     ? "bg-accent text-accent-ink font-semibold"
                     : "bg-field text-ink-soft border border-line"
-                }`}
+                } rounded-md`}
               >
                 Chikhli Drop
               </button>
@@ -340,7 +340,7 @@ export default function OrdersPage() {
                   handoverMode === "RIDER_PICKUP"
                     ? "bg-accent text-accent-ink font-semibold"
                     : "bg-field text-ink-soft border border-line"
-                }`}
+                } rounded-md`}
               >
                 Rider Swap
               </button>
@@ -351,7 +351,7 @@ export default function OrdersPage() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Notes..."
-              className="w-full bg-field border border-line px-3 py-2 text-xs text-ink"
+              className="w-full bg-field border border-line px-3 py-2 text-xs text-ink rounded-md"
             />
 
             <button

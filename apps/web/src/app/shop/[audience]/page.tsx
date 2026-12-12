@@ -38,7 +38,7 @@ export default function AudienceShopPage() {
     return (
       <div className="max-w-lg mx-auto px-4 py-20 w-full">
         <div className="glass-surface p-10 text-center space-y-4">
-          <div className="w-12 h-12 mx-auto bg-dark-card text-dark-card-ink flex items-center justify-center">
+          <div className="w-12 h-12 mx-auto bg-dark-card text-dark-card-ink flex items-center justify-center rounded-md">
             <Lock className="w-5 h-5" />
           </div>
           <h1 className="text-3xl font-semibold text-ink capitalize">
@@ -87,7 +87,7 @@ export default function AudienceShopPage() {
                 selectedFit === fit
                   ? "bg-accent text-accent-ink font-semibold"
                   : "bg-field text-ink-soft hover:text-ink"
-              }`}
+              } rounded-md`}
             >
               {fit === "all" ? "All Fits" : fit}
             </button>

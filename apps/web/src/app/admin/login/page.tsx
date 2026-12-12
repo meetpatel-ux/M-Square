@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, ShieldCheck } from "lucide-react";
+import { Lock } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -40,11 +41,17 @@ export default function AdminLoginPage() {
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-12">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md glass-dark p-7 sm:p-9 space-y-5"
+        className="w-full max-w-md glass-dark rounded-lg p-7 sm:p-9 space-y-5"
       >
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 bg-crimson text-white flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-md bg-white p-1 flex items-center justify-center shrink-0">
+            <Image
+              src="/images/msquare-mark.png"
+              alt="M Square"
+              width={36}
+              height={36}
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <h1 className="text-xl font-semibold text-white">
@@ -57,7 +64,7 @@ export default function AdminLoginPage() {
         </div>
 
         {error && (
-          <div className="bg-crimson/20 border border-crimson/50 px-4 py-2.5 text-sm text-white">
+          <div className="rounded-md bg-crimson/20 border border-crimson/50 px-4 py-2.5 text-sm text-white">
             {error}
           </div>
         )}
@@ -73,7 +80,7 @@ export default function AdminLoginPage() {
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="Staff phone or email"
-              className="w-full bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
+              className="w-full rounded-md bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
             />
           </div>
 
@@ -89,7 +96,7 @@ export default function AdminLoginPage() {
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
                 placeholder="Enter admin passcode"
-                className="w-full bg-white/10 border border-white/15 pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
+                className="w-full rounded-md bg-white/10 border border-white/15 pl-10 pr-4 py-3 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-white"
               />
             </div>
           </div>
@@ -98,7 +105,7 @@ export default function AdminLoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="btn-crimson w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
+          className="btn-crimson rounded-md w-full py-3.5 text-sm font-semibold cursor-pointer disabled:opacity-50"
         >
           {loading ? "Verifying..." : "Sign In to Admin"}
         </button>

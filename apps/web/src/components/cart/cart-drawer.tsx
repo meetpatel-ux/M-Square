@@ -67,7 +67,7 @@ export function CartDrawer() {
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-5 h-5 text-ink" />
             <h2 className="text-lg font-semibold">Your Bag</h2>
-            <span className="font-mono text-xs px-2 py-0.5 bg-crimson text-crimson-ink font-semibold">
+            <span className="font-mono text-xs px-2 py-0.5 bg-crimson text-crimson-ink font-semibold rounded-md">
               {quote.lines.reduce((s, l) => s + l.cartItem.quantity, 0)}
             </span>
           </div>
@@ -106,7 +106,7 @@ export function CartDrawer() {
                     alt={line.product.title}
                     width={80}
                     height={96}
-                    className="w-20 h-24 object-cover border border-line shrink-0"
+                    className="w-20 h-24 object-cover border border-line shrink-0 rounded-md"
                   />
                   <div className="flex-1 min-w-0 flex flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
@@ -119,7 +119,7 @@ export function CartDrawer() {
                           {line.variant.colorName}
                         </p>
                         {line.pricing.isPremiumDiscount && (
-                          <span className="mt-1 inline-block px-2 py-0.5 bg-crimson-soft text-crimson text-xs font-semibold">
+                          <span className="mt-1 inline-block px-2 py-0.5 bg-crimson-soft text-crimson text-xs font-semibold rounded">
                             No Coupon
                           </span>
                         )}
@@ -134,7 +134,7 @@ export function CartDrawer() {
                     </div>
 
                     <div className="flex items-center justify-between pt-2">
-                      <div className="flex items-center gap-1 bg-field px-1.5 py-0.5 border border-line">
+                      <div className="flex items-center gap-1 bg-field px-1.5 py-0.5 border border-line rounded-md">
                         <button
                           type="button"
                           onClick={() =>
@@ -177,7 +177,7 @@ export function CartDrawer() {
           {/* Right: Fulfillment, Coupon & Confirm Checkout */}
           <div className="md:col-span-5 space-y-4">
             <div className="glass-surface p-4 space-y-3">
-              <div className="grid grid-cols-2 gap-1 p-1 bg-field border border-line">
+              <div className="grid grid-cols-2 gap-1 p-1 bg-field border border-line rounded-md">
                 <button
                   type="button"
                   onClick={() => setFulfillmentMode("LOCAL_DELIVERY")}
@@ -185,7 +185,7 @@ export function CartDrawer() {
                     fulfillmentMode === "LOCAL_DELIVERY"
                       ? "bg-accent text-accent-ink font-semibold"
                       : "text-ink-soft"
-                  }`}
+                  } rounded-md`}
                 >
                   <Truck className="w-4 h-4" />
                   <span>Delivery</span>
@@ -197,7 +197,7 @@ export function CartDrawer() {
                     fulfillmentMode === "WAREHOUSE_PICKUP"
                       ? "bg-accent text-accent-ink font-semibold"
                       : "text-ink-soft"
-                  }`}
+                  } rounded-md`}
                 >
                   <Store className="w-4 h-4" />
                   <span>Chikhli ₹0</span>
@@ -209,7 +209,7 @@ export function CartDrawer() {
                   <select
                     value={selectedLocation.id}
                     onChange={(e) => setSelectedLocationId(e.target.value)}
-                    className="w-full bg-field-solid border border-line-strong px-3.5 py-2.5 text-sm text-ink focus:outline-none"
+                    className="w-full bg-field-solid border border-line-strong px-3.5 py-2.5 text-sm text-ink focus:outline-none rounded-md"
                   >
                     {NAVSARI_VALSAD_LOCATIONS.map((loc) => (
                       <option key={loc.id} value={loc.id}>
@@ -231,10 +231,10 @@ export function CartDrawer() {
                         {progressPct}%
                       </span>
                     </div>
-                    <div className="h-1.5 w-full bg-field overflow-hidden">
+                    <div className="h-1.5 w-full bg-field overflow-hidden rounded-md">
                       <div
                         style={{ width: `${progressPct}%` }}
-                        className="h-full bg-crimson"
+                        className="h-full bg-crimson rounded-md"
                       />
                     </div>
                   </div>
@@ -256,7 +256,7 @@ export function CartDrawer() {
                       setCouponInput(e.target.value.toUpperCase())
                     }
                     placeholder="Coupon code"
-                    className="flex-1 bg-field border border-line px-3.5 py-2 text-sm font-mono text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink"
+                    className="flex-1 bg-field border border-line px-3.5 py-2 text-sm font-mono text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink rounded-md"
                   />
                   <button
                     type="submit"
@@ -277,7 +277,7 @@ export function CartDrawer() {
                           setCouponInput(c.code);
                           applyCoupon(c.code);
                         }}
-                        className="text-xs font-mono px-3 py-1 bg-field border border-line text-ink-soft hover:text-ink cursor-pointer"
+                        className="text-xs font-mono px-3 py-1 bg-field border border-line text-ink-soft hover:text-ink cursor-pointer rounded"
                       >
                         {c.code}
                       </button>

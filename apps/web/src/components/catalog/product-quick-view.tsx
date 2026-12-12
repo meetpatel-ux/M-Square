@@ -35,7 +35,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
       />
 
       <div className="relative z-10 w-full max-w-2xl glass-drawer border border-line-strong overflow-hidden grid grid-cols-1 md:grid-cols-2 max-h-[88vh]">
-        <div className="relative bg-field aspect-[4/5] md:aspect-auto flex flex-col">
+        <div className="relative bg-field aspect-[4/5] md:aspect-auto flex flex-col rounded-md">
           <div className="relative flex-1 min-h-[260px] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -44,13 +44,13 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
               className="w-full h-full object-cover"
             />
             {pricing.isPremiumDiscount && (
-              <span className="absolute top-3 left-3 px-2.5 py-1 bg-crimson text-crimson-ink text-[10px] font-semibold uppercase tracking-wider">
+              <span className="absolute top-3 left-3 px-2.5 py-1 bg-crimson text-crimson-ink text-[10px] font-semibold uppercase tracking-wider rounded">
                 Premium · No Coupon
               </span>
             )}
           </div>
           {gallery.length > 1 && (
-            <div className="p-2.5 flex items-center gap-2 bg-field-solid border-t border-line overflow-x-auto">
+            <div className="p-2.5 flex items-center gap-2 bg-field-solid border-t border-line overflow-x-auto rounded-md">
               {gallery.map((imgUrl, idx) => (
                 <button
                   key={`${imgUrl.slice(0, 24)}-${idx}`}
@@ -60,7 +60,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
                     idx === (activeImageIdx < gallery.length ? activeImageIdx : 0)
                       ? "border-crimson ring-1 ring-crimson"
                       : "border-line opacity-75 hover:opacity-100"
-                  }`}
+                  } rounded-md`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -103,7 +103,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
                   <span className="text-sm font-mono text-ink-muted line-through">
                     {formatINR(pricing.mrpPaise)}
                   </span>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 bg-crimson text-crimson-ink">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 bg-crimson text-crimson-ink rounded">
                     {pricing.discountLabel}
                   </span>
                 </>
@@ -130,7 +130,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
                         active
                           ? "bg-accent text-accent-ink border-transparent font-semibold"
                           : "bg-field text-ink-soft border-line hover:border-line-strong"
-                      } disabled:opacity-40`}
+                      } disabled:opacity-40 rounded-md`}
                     >
                       <span>{v.sizeLabel}</span>
                       {active && <Check className="w-3.5 h-3.5" />}

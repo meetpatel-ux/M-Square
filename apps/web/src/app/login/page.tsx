@@ -1,9 +1,10 @@
 "use client";
 
 import React, { Suspense, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, Lock, Mail, Smartphone, User } from "lucide-react";
+import { CheckCircle2, Lock, Mail, Smartphone } from "lucide-react";
 import { useMSquare } from "@/context/msquare-store";
 import { customerAuthClient } from "@/lib/auth-client";
 
@@ -194,10 +195,10 @@ function CustomerLoginInner() {
             <img
               src={customerSession.image}
               alt={customerSession.name}
-              className="w-16 h-16 mx-auto object-cover border border-line-strong"
+              className="w-16 h-16 mx-auto object-cover border border-line-strong rounded-md"
             />
           ) : (
-            <div className="w-12 h-12 mx-auto bg-dark-card text-white flex items-center justify-center">
+            <div className="w-12 h-12 mx-auto bg-dark-card text-white flex items-center justify-center rounded-md">
               <CheckCircle2 className="w-6 h-6" />
             </div>
           )}
@@ -245,10 +246,16 @@ function CustomerLoginInner() {
 
   return (
     <div className="min-h-[78vh] flex items-center justify-center px-4 py-10 w-full">
-      <div className="w-full max-w-md glass-surface p-6 sm:p-8 space-y-5">
+      <div className="w-full max-w-md glass-surface rounded-lg p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 bg-dark-card text-white flex items-center justify-center shrink-0">
-            <User className="w-5 h-5" />
+          <div className="w-11 h-11 rounded-md bg-white border border-line p-1 flex items-center justify-center shrink-0">
+            <Image
+              src="/images/msquare-mark.png"
+              alt="M Square"
+              width={36}
+              height={36}
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <h1 className="text-2xl font-semibold text-ink">
@@ -265,14 +272,14 @@ function CustomerLoginInner() {
           type="button"
           disabled={loading}
           onClick={handleGoogleSignIn}
-          className="w-full bg-white text-[#111215] border border-line-strong hover:bg-zinc-50 py-3 px-4 text-sm font-semibold flex items-center justify-center gap-2.5 cursor-pointer transition-colors disabled:opacity-50"
+          className="w-full bg-white text-[#111215] border border-line-strong hover:bg-zinc-50 py-3 px-4 text-sm font-semibold flex items-center justify-center gap-2.5 cursor-pointer transition-colors disabled:opacity-50 rounded-md"
         >
           <GoogleGlyph />
           <span>Continue with Google</span>
         </button>
 
         {googleSetupNote && (
-          <div className="bg-dark-card text-white p-4 space-y-1.5 text-xs">
+          <div className="bg-dark-card text-white p-4 space-y-1.5 text-xs rounded-md">
             <div className="font-semibold text-crimson">
               Google OAuth Keys Required on Server
             </div>
@@ -282,7 +289,7 @@ function CustomerLoginInner() {
               <code className="font-mono text-white">GOOGLE_CLIENT_SECRET</code>{" "}
               in Vercel and register callback URI:
             </p>
-            <div className="bg-white/10 p-2 font-mono break-all text-[11px] text-white">
+            <div className="bg-white/10 p-2 font-mono break-all text-[11px] text-white rounded">
               https://m-square-gilt.vercel.app/api/customer-auth/callback/google
             </div>
           </div>
@@ -295,7 +302,7 @@ function CustomerLoginInner() {
         </div>
 
         {/* Mode Switcher */}
-        <div className="grid grid-cols-3 gap-1 p-1 bg-field border border-line text-xs font-semibold">
+        <div className="grid grid-cols-3 gap-1 p-1 bg-field border border-line text-xs font-semibold rounded">
           <button
             type="button"
             onClick={() => {
@@ -306,7 +313,7 @@ function CustomerLoginInner() {
               mode === "mobile"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
-            }`}
+            } rounded-md`}
           >
             Mobile OTP
           </button>
@@ -320,7 +327,7 @@ function CustomerLoginInner() {
               mode === "email-signin"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
-            }`}
+            } rounded-md`}
           >
             Email Login
           </button>
@@ -334,14 +341,14 @@ function CustomerLoginInner() {
               mode === "email-signup"
                 ? "bg-accent text-accent-ink"
                 : "text-ink-soft hover:text-ink"
-            }`}
+            } rounded-md`}
           >
             Sign Up
           </button>
         </div>
 
         {error && (
-          <div className="bg-crimson/15 border border-crimson/35 px-4 py-2.5 text-sm text-crimson">
+          <div className="bg-crimson/15 border border-crimson/35 px-4 py-2.5 text-sm text-crimson rounded-md">
             {error}
           </div>
         )}
@@ -359,7 +366,7 @@ function CustomerLoginInner() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
                 />
               </div>
 
@@ -375,7 +382,7 @@ function CustomerLoginInner() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm font-mono text-ink focus:outline-none focus:border-ink"
+                    className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm font-mono text-ink focus:outline-none focus:border-ink rounded-md"
                   />
                 </div>
               </div>
@@ -391,14 +398,14 @@ function CustomerLoginInner() {
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-3.5">
               {deliveryMode === "SMS" && (
-                <div className="bg-dark-card text-white px-4 py-3 text-sm">
+                <div className="bg-dark-card text-white px-4 py-3 text-sm rounded-md">
                   6-digit OTP sent via SMS to +91{" "}
                   {phone.replace(/\D/g, "").slice(-10)}.
                 </div>
               )}
 
               {demoOtpHint && (
-                <div className="bg-dark-card text-white px-4 py-3 text-sm flex items-center justify-between">
+                <div className="bg-dark-card text-white px-4 py-3 text-sm flex items-center justify-between rounded-md">
                   <span>Preview OTP (No SMS Key)</span>
                   <span className="font-mono font-bold tracking-widest">
                     {demoOtpHint}
@@ -417,7 +424,7 @@ function CustomerLoginInner() {
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="6-digit OTP"
-                  className="w-full bg-field border border-line px-4 py-3 text-center text-lg font-mono tracking-[0.35em] text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line px-4 py-3 text-center text-lg font-mono tracking-[0.35em] text-ink focus:outline-none focus:border-ink rounded-md"
                 />
               </div>
 
@@ -453,7 +460,7 @@ function CustomerLoginInner() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
                 />
               </div>
             </div>
@@ -471,7 +478,7 @@ function CustomerLoginInner() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
                 />
               </div>
             </div>
@@ -498,7 +505,7 @@ function CustomerLoginInner() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
-                className="w-full bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                className="w-full bg-field border border-line px-4 py-3 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
               />
             </div>
 
@@ -514,7 +521,7 @@ function CustomerLoginInner() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
                 />
               </div>
             </div>
@@ -532,7 +539,7 @@ function CustomerLoginInner() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink"
+                  className="w-full bg-field border border-line pl-11 pr-4 py-3 text-sm text-ink focus:outline-none focus:border-ink rounded-md"
                 />
               </div>
             </div>

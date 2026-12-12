@@ -97,7 +97,7 @@ export function ConfirmAddModal() {
                   alt={product.title}
                   width={84}
                   height={100}
-                  className="w-20 h-24 object-cover border border-line shrink-0"
+                  className="w-20 h-24 object-cover border border-line shrink-0 rounded-md"
                 />
                 <div className="min-w-0 flex-1 space-y-1">
                   <h3 className="text-base font-semibold text-ink truncate">
@@ -140,7 +140,7 @@ export function ConfirmAddModal() {
                           isSelected
                             ? "bg-accent text-accent-ink border-transparent"
                             : "bg-field text-ink-soft border-line hover:border-line-strong"
-                        } disabled:opacity-35`}
+                        } disabled:opacity-35 rounded-md`}
                       >
                         <span>{v.sizeLabel}</span>
                         {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -197,7 +197,7 @@ export function ConfirmAddModal() {
           </>
         ) : (
           <div className="py-8 text-center space-y-5 my-auto">
-            <div className="w-14 h-14 mx-auto bg-crimson text-white flex items-center justify-center">
+            <div className="w-14 h-14 mx-auto bg-crimson text-white flex items-center justify-center rounded-md">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <div>

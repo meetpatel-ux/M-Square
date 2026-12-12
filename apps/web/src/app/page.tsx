@@ -84,7 +84,7 @@ export default function HomePage() {
                     active ? "border-crimson ring-1 ring-crimson" : ""
                   }`}
                 >
-                  <div className="aspect-square relative overflow-hidden bg-field">
+                  <div className="aspect-square relative rounded-md overflow-hidden bg-field">
                     <Image
                       src={cat.image}
                       alt={cat.shortLabel}
@@ -111,7 +111,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setSelectedCategory("all")}
-                className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                   selectedCategory === "all"
                     ? "bg-accent text-accent-ink font-semibold"
                     : "bg-field text-ink-soft hover:text-ink"
@@ -124,7 +124,7 @@ export default function HomePage() {
                   key={cat.slug}
                   type="button"
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                     selectedCategory === cat.slug
                       ? "bg-accent text-accent-ink font-semibold"
                       : "bg-field text-ink-soft hover:text-ink"
@@ -143,7 +143,7 @@ export default function HomePage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search"
-                  className="w-full sm:w-48 bg-field border border-line pl-9 pr-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink"
+                  className="w-full sm:w-48 rounded-md bg-field border border-line pl-9 pr-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink"
                 />
               </div>
 
@@ -152,7 +152,7 @@ export default function HomePage() {
                 onClick={() =>
                   setOfferFilter((f) => (f === "all" ? "premium" : "all"))
                 }
-                className={`px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                className={`px-4 py-2 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
                   offerFilter === "premium"
                     ? "bg-crimson text-crimson-ink"
                     : "bg-field text-ink-soft hover:text-ink"
@@ -196,7 +196,7 @@ export default function HomePage() {
       <section className="px-3 sm:px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="glass-dark p-6 space-y-2.5">
-            <div className="w-10 h-10 bg-white text-[#111215] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-md bg-white text-[#111215] flex items-center justify-center">
               <Store className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-semibold">Chikhli Pickup · ₹0</h3>
@@ -206,7 +206,7 @@ export default function HomePage() {
           </div>
 
           <div className="glass-surface p-6 space-y-2.5">
-            <div className="w-10 h-10 bg-accent text-accent-ink flex items-center justify-center">
+            <div className="w-10 h-10 rounded-md bg-accent text-accent-ink flex items-center justify-center">
               <Truck className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-semibold text-ink">
@@ -228,7 +228,7 @@ export default function HomePage() {
             href="/orders"
             className="glass-surface p-6 space-y-2.5 hover:border-crimson transition-colors"
           >
-            <div className="w-10 h-10 bg-crimson text-crimson-ink flex items-center justify-center">
+            <div className="w-10 h-10 rounded-md bg-crimson text-crimson-ink flex items-center justify-center">
               <RefreshCw className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-semibold text-ink">
