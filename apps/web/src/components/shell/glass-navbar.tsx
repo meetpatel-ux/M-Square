@@ -334,7 +334,7 @@ export function GlassNavbar() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search M Square hoodies, baggy pants, tees..."
-                className="w-full glass-surface rounded-md pl-9 pr-9 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink"
+                className="w-full glass-nav rounded-md pl-9 pr-9 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-ink"
               />
               {searchQuery && (
                 <button
@@ -351,7 +351,7 @@ export function GlassNavbar() {
             <button
               type="button"
               onClick={() => setMobileLocationOpen((v) => !v)}
-              className="w-full glass-pill px-3 py-1.5 flex items-center justify-between text-xs text-ink-soft cursor-pointer"
+              className="w-full glass-nav rounded-md px-3 py-1.5 flex items-center justify-between text-xs text-ink-soft cursor-pointer"
             >
               <span className="flex items-center gap-1.5 truncate">
                 {fulfillmentMode === "WAREHOUSE_PICKUP" ? (

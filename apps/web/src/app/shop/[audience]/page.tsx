@@ -72,7 +72,7 @@ export default function AudienceShopPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-2.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 w-full">
+    <div className="max-w-7xl mx-auto px-[15px] sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6 w-full">
       <div className="glass-surface p-4 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div>
           <h1 className="text-2xl sm:text-4xl font-semibold text-ink">
@@ -145,7 +145,7 @@ export default function AudienceShopPage() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-2 gap-y-5 sm:gap-4">
           {audienceProducts.map((product) => (
             <ProductCard
               key={product.id}

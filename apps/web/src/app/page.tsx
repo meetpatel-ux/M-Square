@@ -110,8 +110,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Swipeable Mobile Filter Chips + 2-Column Mobile Product Grid */}
-      <section id="catalog" className="px-2.5 sm:px-6 scroll-mt-32">
+      {/* Swipeable Mobile Filter Chips + 2-Column Bonkers-Style Mobile Product Grid */}
+      <section id="catalog" className="px-[15px] sm:px-6 scroll-mt-32">
         <div className="max-w-7xl mx-auto space-y-3 sm:space-y-5">
           <div className="glass-surface p-2 sm:p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -199,7 +199,7 @@ export default function HomePage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-2 gap-y-5 sm:gap-4">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}

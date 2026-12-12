@@ -229,6 +229,21 @@ body {
     0 14px 28px -16px var(--shadow-color);
 }
 
+/* Bonkers Corner inspired flat borderless mobile product cards (< 640px) */
+@media (max-width: 639px) {
+  .msq-product-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .msq-product-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 .msq-photo-soft {
   filter: brightness(var(--photo-brightness));
   transition: transform 420ms var(--ease-ios), filter 260ms var(--ease-ios);
